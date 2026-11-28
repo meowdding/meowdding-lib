@@ -41,6 +41,9 @@ object EnchantmentGuideParser {
             SkyBlockId.item("stonk_pickaxe") to 6,
             SkyBlockId.item("promising_axe") to 5,
         ),
+        "Feather Falling" to mapOf(
+            SkyBlockId.item("spring_boots") to 20,
+        ),
     )
 
     private val enchantments = mutableSetOf<EnchantmentRepoData.ParsedEnchantmentData>()
