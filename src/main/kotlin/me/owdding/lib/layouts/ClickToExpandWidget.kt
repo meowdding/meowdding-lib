@@ -8,15 +8,18 @@ import me.owdding.lib.builder.MIDDLE
 import me.owdding.lib.displays.Displays
 import me.owdding.lib.displays.Displays.background
 import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.client.gui.components.AbstractWidget
+import net.minecraft.client.gui.layouts.Layout
 import net.minecraft.client.gui.layouts.LayoutElement
 import net.minecraft.client.input.*
 import tech.thatgravyboat.skyblockapi.utils.text.TextColor
 import kotlin.math.max
 
-public class ClickToExpandWidget(title: LayoutElement, body: LayoutElement, internal val onClick: () -> Unit, internal val bodyOffset: Int = 7) : BaseParentWidget() {
-    internal var allowBodyClick = true
+public class ClickToExpandWidget(title: LayoutElement, body: LayoutElement, public val onClick: () -> Unit, public val bodyOffset: Int = 7) :
+    BaseParentWidget() {
+    public var allowBodyClick: Boolean = true
 
-    internal val title = LayoutFactory.horizontal(alignment = MIDDLE) {
+    public val title: AbstractWidget = LayoutFactory.horizontal(alignment = MIDDLE) {
         display(
             Displays.supplied {
                 val chevron = if (expanded) UIIcons.CHEVRON_DOWN else MeowddingLib.id("chevron_right")
@@ -26,8 +29,8 @@ public class ClickToExpandWidget(title: LayoutElement, body: LayoutElement, inte
         spacer(2)
         widget(title)
     }.asWidget()
-    internal val body = body.asWidget()
-    internal var expanded = false
+    public val body: AbstractWidget = body.asWidget()
+    public var expanded: Boolean = false
 
     init {
         this.addRenderableWidget(this.title)

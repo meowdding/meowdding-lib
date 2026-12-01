@@ -128,7 +128,7 @@ public class MeowddingWaypoint(internal val position: Vec3) {
     override fun toString(): String = "Waypoint(position=$position, uuid=$uuid, name=$name)"
 }
 
-public enum class WaypointRenderType(internal val translucent: Boolean = true) {
+public enum class WaypointRenderType(public val translucent: Boolean = true) {
     BEAM(false),
     BOX,
     TEXT,

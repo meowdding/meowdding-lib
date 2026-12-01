@@ -5,7 +5,7 @@ import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.ItemLike
 import tech.thatgravyboat.skyblockapi.utils.builders.TooltipBuilder
 
-public class InventoryBuilder(internal val maxSize: Int = 54) {
+public class InventoryBuilder(public val maxSize: Int = 54) {
 
     private val items: MutableMap<Int, ItemStack> = mutableMapOf()
 

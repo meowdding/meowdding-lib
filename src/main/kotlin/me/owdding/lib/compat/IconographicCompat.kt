@@ -15,7 +15,7 @@ public data object IconographicCompat : MeowddingLogger by MeowddingLib.featureL
         withItemCallback(item, runnable)
     }
 
-    internal fun setupItemCompat(consumer: BiConsumer<ItemStack, Runnable>) {
+    public fun setupItemCompat(consumer: BiConsumer<ItemStack, Runnable>) {
         info("Setting up iconographic compat!")
         this.withItemCallback = { item, runnable -> consumer.accept(item) { runnable() } }
     }

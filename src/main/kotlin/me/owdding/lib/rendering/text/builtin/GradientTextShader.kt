@@ -152,9 +152,9 @@ private val pipelineCreator0: (GradientTextShader, Font.DisplayMode?, Boolean) -
 *///? }
 
 public class GradientTextShader(
-    internal val gradient: NewGradientProvider,
-    internal val gradientDirection: GradientDirection,
-    internal val speed: Float
+    public val gradient: NewGradientProvider,
+    public val gradientDirection: GradientDirection,
+    public val speed: Float,
 ) : TextShader {
 
     //? if < 26.4 {

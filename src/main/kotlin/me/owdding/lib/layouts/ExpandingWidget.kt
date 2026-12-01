@@ -4,7 +4,7 @@ import earth.terrarium.olympus.client.components.base.BaseParentWidget
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.components.AbstractWidget
 
-public class ExpandingWidget(private val widget: AbstractWidget, private val margin: Int) :
+public class ExpandingWidget(public val widget: AbstractWidget, public val margin: Int) :
     BaseParentWidget(widget.width + margin * 2, widget.height + margin * 2) {
 
     init {

@@ -22,7 +22,7 @@ public data class EnumArgumentType<T : Enum<T>>(val enum: KClass<T>, val string:
             append(" not found")
         }
     }
-    internal val entries = enum.java.enumConstants.toList().associateBy { string(it) }
+    val entries: Map<String, T> = enum.java.enumConstants.toList().associateBy { string(it) }
 
     override fun parse(reader: StringReader): T {
         val name = reader.readString()
@@ -31,7 +31,7 @@ public data class EnumArgumentType<T : Enum<T>>(val enum: KClass<T>, val string:
         }
     }
 
-    override fun <S : Any?> listSuggestions(context: CommandContext<S>, builder: SuggestionsBuilder): CompletableFuture<Suggestions> {
+    override fun <S> listSuggestions(context: CommandContext<S>, builder: SuggestionsBuilder): CompletableFuture<Suggestions> {
         fun matches(arg: String): Boolean = SharedSuggestionProvider.matchesSubStr(builder.remaining.lowercase(), arg)
 
         entries.keys.forEach {

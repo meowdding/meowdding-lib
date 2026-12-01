@@ -6,7 +6,7 @@ import tech.thatgravyboat.skyblockapi.helpers.McClient
 import tech.thatgravyboat.skyblockapi.platform.drawFilledBox
 import tech.thatgravyboat.skyblockapi.utils.text.CommonText
 
-internal class EditOverlaysScreen(val modId: String? = null, val parent: Screen? = null) : Screen(CommonText.EMPTY) {
+public class EditOverlaysScreen(public val modId: String? = null, public val parent: Screen? = null) : Screen(CommonText.EMPTY) {
 
     override fun extractBackground(guiGraphics: GuiGraphicsExtractor, i: Int, j: Int, f: Float) {
         guiGraphics.drawFilledBox(0, 0, width, height, 0x40000000)

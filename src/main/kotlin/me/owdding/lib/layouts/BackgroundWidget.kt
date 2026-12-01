@@ -6,12 +6,13 @@ import me.owdding.lib.displays.Displays
 import me.owdding.lib.displays.asLayer
 import me.owdding.lib.displays.asWidget
 import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.client.gui.components.AbstractWidget
 import net.minecraft.client.gui.layouts.LayoutElement
 import net.minecraft.resources.Identifier
 
-public class BackgroundWidget(backgroundWidget: LayoutElement, widget: LayoutElement, internal val padding: Int = 0) : BaseParentWidget(), ContainerBypass {
-    internal val body = widget.asWidget()
-    internal val background = backgroundWidget.asWidget()
+public class BackgroundWidget(backgroundWidget: LayoutElement, widget: LayoutElement, public val padding: Int = 0) : BaseParentWidget(), ContainerBypass {
+    public val body: AbstractWidget = widget.asWidget()
+    public val background: AbstractWidget = backgroundWidget.asWidget()
 
     public constructor(background: Display, widget: LayoutElement, padding: Int = 0) : this(background.asWidget(), widget, padding)
     public constructor(resourceLocation: Identifier, widget: LayoutElement, padding: Int = 0) : this(

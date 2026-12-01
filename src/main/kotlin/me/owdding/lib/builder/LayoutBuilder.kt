@@ -265,7 +265,8 @@ public abstract class LayoutBuilder {
     }
 }
 
-public open class ScalableLinearLayout(orientation: Orientation, internal val spacing: Int, width: Int = 0, height: Int = 0) : LinearLayout(width, height, orientation),
+public open class ScalableLinearLayout(orientation: Orientation, public val spacing: Int, width: Int = 0, height: Int = 0) :
+    LinearLayout(width, height, orientation),
     ScalableLayout {
 
     init {
@@ -299,7 +300,7 @@ public open class ScalableFrameLayout(width: Int, height: Int) : FrameLayout(wid
     }
 }
 
-public open class FrameLayoutBuilder(internal val width: Int, internal val height: Int) : LayoutBuilder() {
+public open class FrameLayoutBuilder(public val width: Int, public val height: Int) : LayoutBuilder() {
     override fun build(spacing: Int, alignment: Float): FrameLayout {
         val layout = ScalableFrameLayout(width, height)
         widgets.forEach { layout.addChild(it.element, it.settings) }

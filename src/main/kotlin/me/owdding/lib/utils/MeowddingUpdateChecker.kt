@@ -14,9 +14,9 @@ import kotlinx.coroutines.runBlocking
 private const val URL = "https://api.modrinth.com/v2/project/%project%/version"
 
 public class MeowddingUpdateChecker(
-    internal val projectSlug: String,
-    internal val modContainer: ModContainer,
-    internal val callback: UpdateCallback,
+    public val projectSlug: String,
+    public val modContainer: ModContainer,
+    public val callback: UpdateCallback,
 ) {
 
     init {

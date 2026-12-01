@@ -7,15 +7,15 @@ import net.minecraft.client.gui.layouts.LayoutElement
 
 public class PaddedWidget(
     widget: LayoutElement,
-    private val paddingTop: Int,
-    private val paddingRight: Int,
-    private val paddingBottom: Int,
-    private val paddingLeft: Int,
+    public val paddingTop: Int,
+    public val paddingRight: Int,
+    public val paddingBottom: Int,
+    public val paddingLeft: Int,
 ) : BaseParentWidget() {
     public constructor(widget: LayoutElement, padding: Int) : this(widget, padding, padding, padding, padding)
 
-    private val widget: AbstractWidget by lazy { widget.asWidget() }
-    private val actualWidget = widget
+    public val widget: AbstractWidget by lazy { widget.asWidget() }
+    public val actualWidget: LayoutElement = widget
 
     init {
         actualWidget.visitWidgets {
