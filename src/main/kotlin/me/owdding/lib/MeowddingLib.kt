@@ -96,23 +96,11 @@ object MeowddingLib : MeowddingMod("meowdding-lib", loggerName = "MeowddingLib")
             McClient.setScreenAsync { ResourcefulConfigScreen.getFactory(MeowddingLib.MOD_ID).apply(null) }
         }
         event.register("dev repo") {
-            then("reload") {
-                callback {
-                    Text.of("Reloading Repo!", TextColor.GREEN).sendWithPrefix()
-                    RemoteRepo.invalidate()
-                    notifyAboutRepoLoad = true
-                    loadRepo()
-                }
-                thenCallback("local") {
-                    if (!RemoteRepo.isInitialized()) {
-                        Text.of("Remote Repo hasn't been initialized yet!", TextColor.RED).sendWithPrefix()
-                        return@thenCallback
-                    }
-                    notifyAboutRepoLoad = true
-                    CompletableFuture.runAsync {
-                        finishRepoLoadingEvent()
-                    }
-                }
+            thenCallback("reload") {
+                Text.of("Reloading Repo!", TextColor.GREEN).sendWithPrefix()
+                RemoteRepo.invalidate()
+                notifyAboutRepoLoad = true
+                loadRepo()
             }
             thenCallback("backup") {
                 RemoteRepo.uninitialize()
@@ -120,6 +108,17 @@ object MeowddingLib : MeowddingMod("meowdding-lib", loggerName = "MeowddingLib")
                 Text.of("Toggled backup repo to: ") {
                     color = TextColor.GRAY
                     if (RemoteRepo.forceBackupRepo) append("Enabled", TextColor.GREEN)
+                    else append("Disabled", TextColor.RED)
+                }.sendWithPrefix()
+                notifyAboutRepoLoad = true
+                loadRepo()
+            }
+            thenCallback("local") {
+                RemoteRepo.uninitialize()
+                RemoteRepo.forceLocalRepo = !RemoteRepo.forceLocalRepo
+                Text.of("Toggled local repo to: ") {
+                    color = TextColor.GRAY
+                    if (RemoteRepo.forceLocalRepo) append("Enabled", TextColor.GREEN)
                     else append("Disabled", TextColor.RED)
                 }.sendWithPrefix()
                 notifyAboutRepoLoad = true
