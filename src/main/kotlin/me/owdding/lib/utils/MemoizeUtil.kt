@@ -6,7 +6,7 @@ public interface MemoizeExtractor {
     public fun cacheType(): Any?
 }
 
-internal object MemoizeUtil {
+object MemoizeUtil {
     val <Type> Type?.key get() = if (this is MemoizeExtractor) this.cacheType() else this
 
     data class Holder<Type>(val value: Type)
