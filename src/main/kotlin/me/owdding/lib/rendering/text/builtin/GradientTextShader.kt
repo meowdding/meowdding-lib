@@ -24,6 +24,7 @@ import net.minecraft.util.ARGB
 import org.joml.Vector2f
 import org.joml.Vector4f
 import com.mojang.renderpearl.api.pipeline.BindGroupLayout
+import me.owdding.lib.utils.MemoizeExtractor
 
 //? if >= 26.4
 //import me.owdding.lib.utils.GradientProvider
@@ -243,7 +244,7 @@ class GradientTextShader(val gradient: NewGradientProvider, val gradientDirectio
 
 //? if < 26.4 {
 @Deprecated("Use the other gradient provider", replaceWith = ReplaceWith("me.owdding.lib.utils.GradientProvider"))
-fun interface GradientProvider {
+fun interface GradientProvider : MemoizeExtractor {
     companion object {
         val CODEC: Codec<GradientProvider> = Codec.INT.listOf(1, Int.MAX_VALUE).xmap(
             { GradientProvider { it } },
@@ -253,5 +254,7 @@ fun interface GradientProvider {
 
     fun getColors(): List<Int>
     fun asNew() = NewGradientProvider { getColors() }
+
+    override fun cacheType(): Any? = getColors()
 }
 //? }
