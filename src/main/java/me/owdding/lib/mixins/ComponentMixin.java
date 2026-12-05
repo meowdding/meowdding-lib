@@ -22,6 +22,10 @@ public interface ComponentMixin {
         }
 
         String translation = Language.getInstance().getOrDefault(key, fallback);
+        // not in the loaded language and no fallback, let vanilla handle it
+        if(translation == null) {
+            return;
+        }
 
         for (int i = 0; i < args.length; i++) {
             translation = translation.replaceAll("<!" + i + ">", String.valueOf(args[i]));
