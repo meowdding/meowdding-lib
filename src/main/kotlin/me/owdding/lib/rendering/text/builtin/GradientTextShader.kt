@@ -23,6 +23,7 @@ import net.minecraft.resources.Identifier
 import net.minecraft.util.ARGB
 import org.joml.Vector2f
 import org.joml.Vector4f
+import java.util.Optional
 import com.mojang.renderpearl.api.pipeline.BindGroupLayout
 
 //? if >= 26.4
@@ -53,6 +54,7 @@ private val pipelineCreator0: (GradientTextShader, Font.DisplayMode?, Boolean) -
                 when (displayMode) {
                     Font.DisplayMode.SEE_THROUGH -> {
                         withShaderDefine("IS_SEE_THROUGH")
+                        withDepthStencilState(Optional.empty())
                     }
 
                     Font.DisplayMode.POLYGON_OFFSET -> {
