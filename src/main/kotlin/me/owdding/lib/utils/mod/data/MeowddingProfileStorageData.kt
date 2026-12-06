@@ -144,6 +144,14 @@ class MeowddingProfileStorageData<T : Any> internal constructor(
             return
         }
 
+        if(requiresSave.remove(this)) {
+            saveToSystem()
+        }
+
+        if(requiresAlphaSave.remove(this)) {
+            saveAlphaToSystem()
+        }
+
         lastProfile = currentProfile
         val profile = lastProfile ?: return
 
