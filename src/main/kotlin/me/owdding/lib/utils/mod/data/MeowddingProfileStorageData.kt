@@ -144,11 +144,11 @@ class MeowddingProfileStorageData<T : Any> internal constructor(
             return
         }
 
-        if(requiresSave.remove(this)) {
+        if (requiresSave.remove(this)) {
             saveToSystem()
         }
 
-        if(requiresAlphaSave.remove(this)) {
+        if (requiresAlphaSave.remove(this)) {
             saveAlphaToSystem()
         }
 
