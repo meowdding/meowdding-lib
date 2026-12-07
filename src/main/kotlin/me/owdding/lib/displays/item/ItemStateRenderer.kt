@@ -64,7 +64,7 @@ public class ItemStateRenderer : PictureInPictureRenderer<ItemStateRenderer.Stat
     override fun getTextureLabel(): String = "meowdding_lib_item_state"
 
     //~ if >= 26.4 'public' -> 'internal'
-    public class State @JvmOverloads constructor(public val state: GuiItemRenderState, public val x1: Int? = null, public val y1: Int? = null) :
+    public data class State @JvmOverloads constructor(public val state: GuiItemRenderState, public val x1: Int? = null, public val y1: Int? = null) :
         OlympusPictureInPictureRenderState<State> {
         override fun getFactory(): Supplier<PictureInPictureRenderer<State>> = Supplier { ItemStateRenderer() }
 
