@@ -13,6 +13,7 @@ import me.owdding.lib.PreInitModule
 import me.owdding.lib.generated.DispatchHelper
 import net.minecraft.ChatFormatting
 import net.minecraft.network.chat.Component
+import net.minecraft.network.chat.MutableComponent
 import org.joml.Vector2i
 import tech.thatgravyboat.skyblockapi.utils.extentions.toFormattedString
 import tech.thatgravyboat.skyblockapi.utils.extentions.toTitleCase
@@ -329,7 +330,7 @@ public enum class PowderType(public val formatting: ChatFormatting) : SkillTreeC
     GLACITE(ChatFormatting.AQUA),
     ;
 
-    public override val displayName: Component = Text.of(name.toTitleCase()) {
+    public override val displayName: MutableComponent = Text.of(name.toTitleCase()) {
         append(" Powder")
         withStyle(formatting)
     }
@@ -340,7 +341,7 @@ public enum class WhisperType(public val formatting: ChatFormatting) : SkillTree
     DESERT(ChatFormatting.GOLD),
     ;
 
-    public override val displayName: Component = Text.of(name.toTitleCase()) {
+    public override val displayName: MutableComponent = Text.of(name.toTitleCase()) {
         append(" Whispers")
         withStyle(formatting)
     }
