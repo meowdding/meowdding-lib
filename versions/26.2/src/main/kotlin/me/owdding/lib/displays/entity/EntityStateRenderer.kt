@@ -23,9 +23,8 @@ import tech.thatgravyboat.skyblockapi.helpers.McClient
 import tech.thatgravyboat.skyblockapi.platform.getTranslation
 import java.util.function.Supplier
 
-class EntityStateRenderer() : PictureInPictureRenderer<EntityStateRenderer.State>() {
-
-    private var lastState: State? = null
+//~ if >= 26.4 'public' -> 'internal'
+public class EntityStateRenderer(public var lastState: State? = null) : PictureInPictureRenderer<EntityStateRenderer.State>() {
 
     override fun getRenderStateClass(): Class<State> = State::class.java
 
@@ -52,7 +51,7 @@ class EntityStateRenderer() : PictureInPictureRenderer<EntityStateRenderer.State
 
     override fun getTextureLabel(): String = "meowdding_lib_entity_state"
 
-    data class State(
+    public data class State(
         val state: EntityRenderState,
         val translation: Vector3f, val rotation: Quaternionf, val cameraAngle: Quaternionf?,
         val x0: Int, val y0: Int, val x1: Int, val y1: Int,
@@ -82,9 +81,9 @@ class EntityStateRenderer() : PictureInPictureRenderer<EntityStateRenderer.State
         }
     }
 
-    companion object {
+    public companion object {
 
-        fun <T : Entity, S : EntityRenderState> EntityRenderer<in T, S>.createNewState(entity: T): EntityRenderState {
+        public fun <T : Entity, S : EntityRenderState> EntityRenderer<in T, S>.createNewState(entity: T): EntityRenderState {
             val state = this.createRenderState()
             this.extractRenderState(entity, state, 1f)
 
@@ -95,7 +94,7 @@ class EntityStateRenderer() : PictureInPictureRenderer<EntityStateRenderer.State
             return state
         }
 
-        fun extract(
+        public fun extract(
             graphics: GuiGraphicsExtractor,
             entity: LivingEntity,
             width: Int, height: Int, scale: Float,

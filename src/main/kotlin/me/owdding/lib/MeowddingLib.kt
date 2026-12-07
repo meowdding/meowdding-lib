@@ -34,7 +34,8 @@ import java.util.concurrent.CompletableFuture
 import kotlin.reflect.KType
 
 @Module
-object MeowddingLib : MeowddingMod("meowdding-lib", loggerName = "MeowddingLib") {
+//~ if >= 26.4 'public' -> 'internal'
+public object MeowddingLib : MeowddingMod("meowdding-lib", loggerName = "MeowddingLib") {
     private var notifyAboutRepoLoad = false
 
     private val configurator = Configurator(MOD_ID)

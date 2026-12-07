@@ -15,9 +15,10 @@ import org.joml.Vector4f
 import java.nio.ByteBuffer
 import java.util.function.Supplier
 
-data class TexturedCircleUniform(val uvs: Vector4f) : RenderPipelineUniforms {
+//~ if >= 26.4 'public' -> 'internal'
+public data class TexturedCircleUniform(val uvs: Vector4f) : RenderPipelineUniforms {
 
-    constructor(u0: Float, v0: Float, u1: Float, v1: Float) : this(Vector4f(u0, v0, u1, v1))
+    public constructor(u0: Float, v0: Float, u1: Float, v1: Float) : this(Vector4f(u0, v0, u1, v1))
 
     override fun name(): String = UNIFORM_NAME
     override fun write(byteBuffer: ByteBuffer) {
@@ -25,13 +26,14 @@ data class TexturedCircleUniform(val uvs: Vector4f) : RenderPipelineUniforms {
     }
 }
 
-object TexturedCirclePipeline {
+//~ if >= 26.4 'public' -> 'internal'
+public object TexturedCirclePipeline {
 
-    const val UNIFORM_NAME = "MLibTexturedCircleUniform"
-    val UNIFORM_STORAGE: Supplier<DynamicGpuDataStorage<TexturedCircleUniform>> =
+    public const val UNIFORM_NAME: String = "MLibTexturedCircleUniform"
+    public val UNIFORM_STORAGE: Supplier<DynamicGpuDataStorage<TexturedCircleUniform>> =
         RenderPipelineUniformsStorage.register("Meowdding Textured Circle UBO", 2, Std140SizeCalculator().putVec4())
 
-    val PIPELINE: RenderPipeline = RenderPipelines.register(
+    public val PIPELINE: RenderPipeline = RenderPipelines.register(
         RenderPipeline.builder(RenderPipelines.GUI_TEXTURED_SNIPPET)
             .withLocation(id("circle_tex"))
             .withFragmentShader(id("core/circle_tex"))

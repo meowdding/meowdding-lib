@@ -7,13 +7,14 @@ import me.owdding.lib.overlays.TextOverlay
 import tech.thatgravyboat.skyblockapi.utils.text.Text
 
 @Module
-object OverlayTest {
+//~ if >= 26.4 'public' -> 'internal'
+public object OverlayTest {
 
     init {
         registerTestOverlay()
     }
 
-    fun registerTestOverlay() {
+    public fun registerTestOverlay() {
         if (System.getProperty("meowdding.overlay.test", "false").toBooleanStrictOrNull() != true) return
 
         Overlays.register(TextOverlay("meowdding-lib", Text.of("grrr"), ConfigPosition(0, 0), { true }, { Text.of("test") }))

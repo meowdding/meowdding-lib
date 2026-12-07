@@ -6,7 +6,8 @@ import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.navigation.ScreenRectangle
 import net.minecraft.resources.Identifier
 
-class TexturedCircleDisplay(@JvmField val width: Int, @JvmField val height: Int, private val texture: Identifier) : Display {
+//~ if >= 26.4 'public' -> 'internal'
+public class TexturedCircleDisplay(@JvmField public val width: Int, @JvmField public val height: Int, private val texture: Identifier) : Display {
     override fun getHeight(): Int = height
     override fun getWidth(): Int = width
 

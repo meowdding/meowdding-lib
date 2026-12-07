@@ -6,12 +6,12 @@ public interface MemoizeExtractor {
     public fun cacheType(): Any?
 }
 
-object MemoizeUtil {
-    val <Type> Type?.key get() = if (this is MemoizeExtractor) this.cacheType() else this
+public object MemoizeUtil {
+    public val <Type> Type?.key: Any? get() = if (this is MemoizeExtractor) this.cacheType() else this
 
-    data class Holder<Type>(val value: Type)
+    public data class Holder<Type>(val value: Type)
 
-    fun <Arg, Result> memoize(function: (Arg) -> Result): (Arg) -> Result =
+    public fun <Arg, Result> memoize(function: (Arg) -> Result): (Arg) -> Result =
         object : Function1<Arg, Result> {
             private val cache = ConcurrentHashMap<Holder<out Any?>, Holder<Result>>()
 
@@ -26,7 +26,7 @@ object MemoizeUtil {
             }
         }
 
-    fun <First, Second, Result> memoize(function: (First, Second) -> Result): (First, Second) -> Result =
+    public fun <First, Second, Result> memoize(function: (First, Second) -> Result): (First, Second) -> Result =
         object : Function2<First, Second, Result> {
             private val cache = ConcurrentHashMap<Pair<Any?, Any?>, Holder<Result>>()
 
@@ -41,7 +41,7 @@ object MemoizeUtil {
             }
         }
 
-    fun <First, Second, Third, Result> memoize(function: (First, Second, Third) -> Result): (First, Second, Third) -> Result =
+    public fun <First, Second, Third, Result> memoize(function: (First, Second, Third) -> Result): (First, Second, Third) -> Result =
         object : Function3<First, Second, Third, Result> {
             private val cache = ConcurrentHashMap<Triple<Any?, Any?, Any?>, Holder<Result>>()
 
@@ -63,7 +63,7 @@ object MemoizeUtil {
         val p4: Any?,
     )
 
-    fun <First, Second, Third, Fourth, Result> memoize(function: (First, Second, Third, Fourth) -> Result): (First, Second, Third, Fourth) -> Result =
+    public fun <First, Second, Third, Fourth, Result> memoize(function: (First, Second, Third, Fourth) -> Result): (First, Second, Third, Fourth) -> Result =
         object : Function4<First, Second, Third, Fourth, Result> {
             private val cache = ConcurrentHashMap<Quadruple, Holder<Result>>()
 
@@ -86,7 +86,7 @@ object MemoizeUtil {
         val p5: Any?,
     )
 
-    fun <First, Second, Third, Fourth, Fifth, Result> memoize(function: (First, Second, Third, Fourth, Fifth) -> Result): (First, Second, Third, Fourth, Fifth) -> Result =
+    public fun <First, Second, Third, Fourth, Fifth, Result> memoize(function: (First, Second, Third, Fourth, Fifth) -> Result): (First, Second, Third, Fourth, Fifth) -> Result =
         object : Function5<First, Second, Third, Fourth, Fifth, Result> {
             private val cache = ConcurrentHashMap<Quintuple, Holder<Result>>()
 
@@ -110,7 +110,7 @@ object MemoizeUtil {
         val p6: Any?,
     )
 
-    fun <First, Second, Third, Fourth, Fifth, Sixth, Result> memoize(function: (First, Second, Third, Fourth, Fifth, Sixth) -> Result): (First, Second, Third, Fourth, Fifth, Sixth) -> Result =
+    public fun <First, Second, Third, Fourth, Fifth, Sixth, Result> memoize(function: (First, Second, Third, Fourth, Fifth, Sixth) -> Result): (First, Second, Third, Fourth, Fifth, Sixth) -> Result =
         object : Function6<First, Second, Third, Fourth, Fifth, Sixth, Result> {
             private val cache = ConcurrentHashMap<Sextuple, Holder<Result>>()
 

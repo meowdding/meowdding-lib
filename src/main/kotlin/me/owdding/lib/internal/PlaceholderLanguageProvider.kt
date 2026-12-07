@@ -14,7 +14,8 @@ import net.minecraft.network.chat.TextColor
 import org.apache.commons.lang3.StringUtils
 import java.util.function.Function
 
-object PlaceholderLanguageProvider : TagLikeParser.Provider {
+//~ if >= 26.4 'public' -> 'internal'
+public object PlaceholderLanguageProvider : TagLikeParser.Provider {
 
     private val KEY = ParserContext.Key.of<Function<String, Component>>("meowdding:translation_args")
     private val SAFEISH_TAGS = setOf(
@@ -79,14 +80,18 @@ object PlaceholderLanguageProvider : TagLikeParser.Provider {
         }
     }
 
-    fun parse(text: String, args: Array<Any?>): Component = PARSER.parseComponent(text, ParserContext.of(
-        KEY, Function { key ->
-            val index = key.toIntOrNull()
-            if (index != null && index in args.indices) {
-                args[index] as? Component ?: Component.literal(args[index].toString())
-            } else {
-                Component.literal(key)
-            }
-        }
-    ))
+    public fun parse(text: String, args: Array<Any?>): Component = PARSER.parseComponent(
+        text,
+        ParserContext.of(
+            KEY,
+            Function { key ->
+                val index = key.toIntOrNull()
+                if (index != null && index in args.indices) {
+                    args[index] as? Component ?: Component.literal(args[index].toString())
+                } else {
+                    Component.literal(key)
+                }
+            },
+        ),
+    )
 }

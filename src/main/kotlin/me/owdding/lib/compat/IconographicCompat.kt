@@ -7,15 +7,16 @@ import net.minecraft.world.item.ItemStack
 import java.util.function.BiConsumer
 
 
-data object IconographicCompat : MeowddingLogger by MeowddingLib.featureLogger() {
+public data object IconographicCompat : MeowddingLogger by MeowddingLib.featureLogger() {
 
-    var withItemCallback: ((item: ItemStack, runnable: () -> Unit) -> Unit) = { _, runnable -> runnable() }
+    //~ if >= 26.4 'public' -> 'private'
+    public var withItemCallback: ((item: ItemStack, runnable: () -> Unit) -> Unit) = { _, runnable -> runnable() }
 
-    fun withItem(item: ItemStack, runnable: () -> Unit) {
+    public fun withItem(item: ItemStack, runnable: () -> Unit) {
         withItemCallback(item, runnable)
     }
 
-    fun setupItemCompat(consumer: BiConsumer<ItemStack, Runnable>) {
+    public fun setupItemCompat(consumer: BiConsumer<ItemStack, Runnable>) {
         info("Setting up iconographic compat!")
         this.withItemCallback = { item, runnable -> consumer.accept(item) { runnable() } }
     }

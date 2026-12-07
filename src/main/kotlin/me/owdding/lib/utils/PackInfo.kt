@@ -23,15 +23,18 @@ import tech.thatgravyboat.skyblockapi.utils.json.Json.toJson
 import java.util.concurrent.CompletableFuture
 import kotlinx.coroutines.runBlocking
 
-const val API_URL = "https://skyblock-pack.meowdd.ing/v2"
+//~ if >= 26.4 'public' -> 'internal'
+public const val API_URL: String = "https://skyblock-pack.meowdd.ing/v2"
 
 @Module
-object SkyblockPackInfo : MeowddingLogger by MeowddingLib.featureLogger() {
-    val regex = Regex("(?i)^https://resourcepacks\\d*\\.hypixel\\.net/SkyBlock(?:ResourcePack)?/(?<uuid>[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/(?<num>\\d{2,}).zip$")
+//~ if >= 26.4 'public' -> 'internal'
+public object SkyblockPackInfo : MeowddingLogger by MeowddingLib.featureLogger() {
+    public val regex: Regex =
+        Regex("(?i)^https://resourcepacks\\d*\\.hypixel\\.net/SkyBlock(?:ResourcePack)?/(?<uuid>[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/(?<num>\\d{2,}).zip$")
     private val codec = MeowddingLibCodecs.getCodec<PackInfo>()
     private val source = RandomSource.create()
 
-    var onDev = false
+    public var onDev: Boolean = false
 
     @Subscription
     private fun onHypixelJoin(event: HypixelJoinEvent) {
@@ -72,9 +75,9 @@ object SkyblockPackInfo : MeowddingLogger by MeowddingLib.featureLogger() {
     }
 }
 
-
 @GenerateCodec
-data class PackInfo(
+//~ if >= 26.4 'public' -> 'internal'
+public data class PackInfo(
     @FieldName("uuid") val packId: String,
     val alpha: Boolean,
 )
