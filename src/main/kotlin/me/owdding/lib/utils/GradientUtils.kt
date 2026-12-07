@@ -5,7 +5,7 @@ import me.owdding.lib.rendering.text.builtin.GradientTextShader
 import org.joml.Vector2f
 import tech.thatgravyboat.skyblockapi.utils.extentions.toFormattedName
 
-public fun interface GradientProvider {
+public fun interface GradientProvider : MemoizeExtractor {
     public fun getColors(): List<Int>
 
     public companion object {
@@ -14,6 +14,8 @@ public fun interface GradientProvider {
             { it.getColors() },
         )
     }
+
+    override fun cacheType(): Any? = getColors()
 }
 
 public enum class GradientDirection(public val vec: Vector2f) {

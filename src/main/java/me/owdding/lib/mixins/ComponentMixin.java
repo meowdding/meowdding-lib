@@ -16,12 +16,16 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public interface ComponentMixin {
 
     @Unique
-    private static void handle(String key, String fallback, Object[] args, CallbackInfoReturnable<MutableComponent> cir) {
+    private static void mlib$handle(String key, String fallback, Object[] args, CallbackInfoReturnable<MutableComponent> cir) {
         if (!LanguageHelper.getComponentKeyList().contains(key)) {
             return;
         }
 
         String translation = Language.getInstance().getOrDefault(key, fallback);
+        // not in the loaded language and no fallback, let vanilla handle it
+        if (translation == null) {
+            return;
+        }
 
         for (int i = 0; i < args.length; i++) {
             translation = translation.replaceAll("<!" + i + ">", String.valueOf(args[i]));
@@ -32,19 +36,19 @@ public interface ComponentMixin {
 
     @Inject(method = "translatable(Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;", at = @At("HEAD"), cancellable = true)
     private static void translatable(String key, CallbackInfoReturnable<MutableComponent> cir) {
-        handle(key, null, TranslatableContents.NO_ARGS, cir);
+        mlib$handle(key, null, TranslatableContents.NO_ARGS, cir);
     }
     @Inject(method = "translatable(Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;", at = @At("HEAD"), cancellable = true)
     private static void translatable(String key, Object[] args, CallbackInfoReturnable<MutableComponent> cir) {
-        handle(key, null, args, cir);
+        mlib$handle(key, null, args, cir);
     }
     @Inject(method = "translatableWithFallback(Ljava/lang/String;Ljava/lang/String;)Lnet/minecraft/network/chat/MutableComponent;", at = @At("HEAD"), cancellable = true)
     private static void translatable(String key, String fallback, CallbackInfoReturnable<MutableComponent> cir) {
-        handle(key, fallback, TranslatableContents.NO_ARGS, cir);
+        mlib$handle(key, fallback, TranslatableContents.NO_ARGS, cir);
     }
     @Inject(method = "translatableWithFallback(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)Lnet/minecraft/network/chat/MutableComponent;", at = @At("HEAD"), cancellable = true)
     private static void translatable(String key, String fallback, Object[] args, CallbackInfoReturnable<MutableComponent> cir) {
-        handle(key, fallback, args, cir);
+        mlib$handle(key, fallback, args, cir);
     }
 
 }

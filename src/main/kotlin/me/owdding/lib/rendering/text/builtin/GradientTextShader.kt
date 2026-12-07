@@ -23,7 +23,9 @@ import net.minecraft.resources.Identifier
 import net.minecraft.util.ARGB
 import org.joml.Vector2f
 import org.joml.Vector4f
+import java.util.Optional
 import com.mojang.renderpearl.api.pipeline.BindGroupLayout
+import me.owdding.lib.utils.MemoizeExtractor
 
 //? if >= 26.4
 //import me.owdding.lib.utils.GradientProvider
@@ -53,6 +55,7 @@ private val pipelineCreator0: (GradientTextShader, Font.DisplayMode?, Boolean) -
                 when (displayMode) {
                     Font.DisplayMode.SEE_THROUGH -> {
                         withShaderDefine("IS_SEE_THROUGH")
+                        withDepthStencilState(Optional.empty())
                     }
 
                     Font.DisplayMode.POLYGON_OFFSET -> {
@@ -244,7 +247,7 @@ public class GradientTextShader(
 
 //? if < 26.4 {
 @Deprecated("Use the other gradient provider", replaceWith = ReplaceWith("me.owdding.lib.utils.GradientProvider"))
-public fun interface GradientProvider {
+public fun interface GradientProvider : MemoizeExtractor {
     public companion object {
         public val CODEC: Codec<GradientProvider> = Codec.INT.listOf(1, Int.MAX_VALUE).xmap(
             { GradientProvider { it } },
@@ -254,5 +257,7 @@ public fun interface GradientProvider {
 
     public fun getColors(): List<Int>
     public fun asNew(): NewGradientProvider = NewGradientProvider { getColors() }
+
+    override fun cacheType(): Any? = getColors()
 }
 //? }

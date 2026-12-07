@@ -1313,6 +1313,7 @@ public final class me/owdding/lib/rendering/text/PrideShader : java/lang/Enum, c
 	public static final field PANSEXUAL Lme/owdding/lib/rendering/text/PrideShader;
 	public static final field RAINBOW Lme/owdding/lib/rendering/text/PrideShader;
 	public static final field TRANS Lme/owdding/lib/rendering/text/PrideShader;
+	public fun cacheType ()Ljava/lang/Object;
 	public fun getColors ()Ljava/util/List;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public fun getHasShadow ()Ljava/lang/Boolean;
@@ -1385,9 +1386,10 @@ public final class me/owdding/lib/rendering/text/TextShaders {
 	public final fun withTextShader (Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lme/owdding/lib/rendering/text/TextShader;Lkotlin/jvm/functions/Function0;)V
 }
 
-public abstract interface class me/owdding/lib/rendering/text/builtin/GradientProvider {
+public abstract interface class me/owdding/lib/rendering/text/builtin/GradientProvider : me/owdding/lib/utils/MemoizeExtractor {
 	public static final field Companion Lme/owdding/lib/rendering/text/builtin/GradientProvider$Companion;
 	public fun asNew ()Lme/owdding/lib/utils/GradientProvider;
+	public fun cacheType ()Ljava/lang/Object;
 	public abstract fun getColors ()Ljava/util/List;
 }
 
@@ -1397,6 +1399,7 @@ public final class me/owdding/lib/rendering/text/builtin/GradientProvider$Compan
 
 public final class me/owdding/lib/rendering/text/builtin/GradientProvider$DefaultImpls {
 	public static fun asNew (Lme/owdding/lib/rendering/text/builtin/GradientProvider;)Lme/owdding/lib/utils/GradientProvider;
+	public static fun cacheType (Lme/owdding/lib/rendering/text/builtin/GradientProvider;)Ljava/lang/Object;
 }
 
 public final class me/owdding/lib/rendering/text/builtin/GradientTextShader : me/owdding/lib/rendering/text/TextShader {
@@ -2164,13 +2167,18 @@ public final class me/owdding/lib/utils/GradientDirection : java/lang/Enum {
 	public static fun values ()[Lme/owdding/lib/utils/GradientDirection;
 }
 
-public abstract interface class me/owdding/lib/utils/GradientProvider {
+public abstract interface class me/owdding/lib/utils/GradientProvider : me/owdding/lib/utils/MemoizeExtractor {
 	public static final field Companion Lme/owdding/lib/utils/GradientProvider$Companion;
+	public fun cacheType ()Ljava/lang/Object;
 	public abstract fun getColors ()Ljava/util/List;
 }
 
 public final class me/owdding/lib/utils/GradientProvider$Companion {
 	public final fun getCODEC ()Lcom/mojang/serialization/Codec;
+}
+
+public final class me/owdding/lib/utils/GradientProvider$DefaultImpls {
+	public static fun cacheType (Lme/owdding/lib/utils/GradientProvider;)Ljava/lang/Object;
 }
 
 public final class me/owdding/lib/utils/KeyboardInputs {
@@ -2229,8 +2237,13 @@ public final class me/owdding/lib/utils/KnownMods : java/lang/Enum {
 	public static fun values ()[Lme/owdding/lib/utils/KnownMods;
 }
 
+public abstract interface class me/owdding/lib/utils/MemoizeExtractor {
+	public abstract fun cacheType ()Ljava/lang/Object;
+}
+
 public final class me/owdding/lib/utils/MemoizeUtil {
 	public static final field INSTANCE Lme/owdding/lib/utils/MemoizeUtil;
+	public final fun getKey (Ljava/lang/Object;)Ljava/lang/Object;
 	public final fun memoize (Lkotlin/jvm/functions/Function1;)Lkotlin/jvm/functions/Function1;
 	public final fun memoize (Lkotlin/jvm/functions/Function2;)Lkotlin/jvm/functions/Function2;
 	public final fun memoize (Lkotlin/jvm/functions/Function3;)Lkotlin/jvm/functions/Function3;
