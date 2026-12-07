@@ -701,6 +701,9 @@ public final class me/owdding/lib/displays/circle/TexturedCircleUniform : earth/
 public final class me/owdding/lib/displays/entity/EntityStateRenderer : net/minecraft/client/gui/render/pip/PictureInPictureRenderer {
 	public static final field Companion Lme/owdding/lib/displays/entity/EntityStateRenderer$Companion;
 	public fun <init> ()V
+	public fun <init> (Lme/owdding/lib/displays/entity/EntityStateRenderer$State;)V
+	public synthetic fun <init> (Lme/owdding/lib/displays/entity/EntityStateRenderer$State;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getLastState ()Lme/owdding/lib/displays/entity/EntityStateRenderer$State;
 	public fun getRenderStateClass ()Ljava/lang/Class;
 	public synthetic fun renderToTexture (Lnet/minecraft/client/renderer/state/gui/pip/PictureInPictureRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;)V
 	public synthetic fun textureIsReadyToBlit (Lnet/minecraft/client/renderer/state/gui/pip/PictureInPictureRenderState;)Z
@@ -1498,7 +1501,9 @@ public final class me/owdding/lib/rendering/text/serialization/nodes/GradientNod
 	public fun <init> ([Leu/pb4/placeholders/api/node/TextNode;Lme/owdding/lib/rendering/text/builtin/GradientTextShader$Direction;FLme/owdding/lib/rendering/text/builtin/GradientProvider;)V
 	public fun <init> ([Leu/pb4/placeholders/api/node/TextNode;Lme/owdding/lib/utils/GradientDirection;FLme/owdding/lib/utils/GradientProvider;)V
 	public final fun getDirection ()Lme/owdding/lib/rendering/text/builtin/GradientTextShader$Direction;
+	public final fun getDirection ()Lme/owdding/lib/utils/GradientDirection;
 	public final fun getProvider ()Lme/owdding/lib/rendering/text/builtin/GradientProvider;
+	public final fun getProvider ()Lme/owdding/lib/utils/GradientProvider;
 	public final fun getSpeed ()F
 }
 
@@ -1506,6 +1511,7 @@ public final class me/owdding/lib/rendering/text/serialization/nodes/PrideGradie
 	public fun <init> ([Leu/pb4/placeholders/api/node/TextNode;Lme/owdding/lib/rendering/text/PrideShader;Lme/owdding/lib/rendering/text/builtin/GradientTextShader$Direction;F)V
 	public fun <init> ([Leu/pb4/placeholders/api/node/TextNode;Lme/owdding/lib/rendering/text/PrideShader;Lme/owdding/lib/utils/GradientDirection;F)V
 	public final fun getDirection ()Lme/owdding/lib/rendering/text/builtin/GradientTextShader$Direction;
+	public final fun getDirection ()Lme/owdding/lib/utils/GradientDirection;
 	public final fun getGradient ()Lme/owdding/lib/rendering/text/PrideShader;
 	public final fun getSpeed ()F
 }
