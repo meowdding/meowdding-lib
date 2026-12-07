@@ -3,9 +3,11 @@ package me.owdding.lib.dev
 import com.teamresourceful.resourcefulconfig.client.components.ModSprites
 import earth.terrarium.olympus.client.components.Widgets
 import earth.terrarium.olympus.client.utils.ListenableState
+import earth.terrarium.olympus.client.utils.State
 import me.owdding.lib.MeowddingLib
 import me.owdding.lib.builder.DisplayFactory
 import me.owdding.lib.displays.Alignment
+import me.owdding.lib.displays.Display
 import me.owdding.lib.displays.Displays
 import me.owdding.lib.displays.circle.roundedTextureDisplay
 import me.owdding.lib.displays.withOutline
@@ -31,12 +33,13 @@ import tech.thatgravyboat.skyblockapi.utils.text.TextBuilder.append
 import tech.thatgravyboat.skyblockapi.utils.text.TextStyle.italic
 import tech.thatgravyboat.skyblockapi.utils.text.TextStyle.strikethrough
 
-internal object DisplayTest : Screen(CommonComponents.EMPTY) {
+//~ if >= 26.4 'public' -> 'internal'
+public object DisplayTest : Screen(CommonComponents.EMPTY) {
 
-    val state = ListenableState("")
-    val mappedState = state.map({ Displays.text(TagComponentSerialization.deserialize(it)) }, { "" })
+    public val state: ListenableState<String> = ListenableState("")
+    public val mappedState: State<Display> = state.map({ Displays.text(TagComponentSerialization.deserialize(it)) }, { "" })
 
-    val entity = Displays.entity(RemotePlayer(McClient.self.level!!, McPlayer.self!!.gameProfile), 50, 100, 100 / 3)
+    public val entity: Display = Displays.entity(RemotePlayer(McClient.self.level!!, McPlayer.self!!.gameProfile), 50, 100, 100 / 3)
 
     override fun init() {
         addRenderableWidget(Widgets.textInput(state).withPosition(200, 300).withSize(100, 10))

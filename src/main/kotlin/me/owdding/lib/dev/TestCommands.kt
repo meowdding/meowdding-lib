@@ -16,7 +16,8 @@ import tech.thatgravyboat.skyblockapi.utils.text.Text
 import tech.thatgravyboat.skyblockapi.utils.text.Text.send
 
 @Module
-internal object TestCommands {
+//~ if >= 26.4 'public' -> 'internal'
+public object TestCommands {
 
     @Subscription
     internal fun onCommand(event: MeowddingLibRegisterCommandsEvent) {

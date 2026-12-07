@@ -5,7 +5,7 @@ import net.fabricmc.loader.api.Version
 import net.fabricmc.loader.api.metadata.version.VersionComparisonOperator
 import net.fabricmc.loader.api.metadata.version.VersionPredicate
 
-public class VersionInterval(internal val predicates: List<VersionPredicate>) {
+public class VersionInterval(public val predicates: List<VersionPredicate>) {
     public constructor(vararg predicates: VersionPredicate) : this(listOf(*predicates))
 
     public fun test(version: Version): Boolean {
@@ -22,6 +22,17 @@ public object VersionIntervalParser {
     public const val EXCLUSIVE_END: Char = ')'
     public const val DELIMITER: Char = ';'
     //~}
+
+    //? if < 26.4 {
+    @get:JvmName("getFirst")
+    @set:JvmName("setFirst")
+    @Deprecated("unused")
+    public var unusedFirst: VersionPredicate? = null
+
+    @get:JvmName("getSecond")
+    @set:JvmName("setSecond")
+    @Deprecated("unused")
+    public var unusedSecond: VersionPredicate? = null//?}
 
     public fun parse(string: String): VersionInterval {
         var first: VersionPredicate? = null

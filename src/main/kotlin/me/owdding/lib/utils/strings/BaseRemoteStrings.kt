@@ -188,7 +188,7 @@ public data class StringGroupImpl(val prefix: String, val parent: StringGroup) :
     override fun resolve(path: String): StringGroup = StringGroupImpl(join(prefix, path) ?: path, this)
 }
 
-public abstract class BaseRemoteStrings(private val repoFilePath: String) : StringGroup {
+public abstract class BaseRemoteStrings(public val repoFilePath: String) : StringGroup {
     override val registry: BaseRemoteStrings get() = this
 
     internal val list: MutableList<CompletedDelegate<*>> = mutableListOf()
@@ -199,13 +199,15 @@ public abstract class BaseRemoteStrings(private val repoFilePath: String) : Stri
     }
 
     @Subscription(StartRepoLoadingEvent::class, inherited = true)
-    private fun repoStartLoading() {
+    //~ if >= 26.4 'public' -> 'private'
+    public fun repoStartLoading() {
         stringOverwrites.clear()
         list.forEach(CompletedDelegate<*>::update)
     }
 
     @Subscription(FinishRepoLoadingEvent::class, inherited = true)
-    private fun repoLoaded() {
+    //~ if >= 26.4 'public' -> 'private'
+    public fun repoLoaded() {
         val data = RemoteRepo.getFileContentAsJson(repoFilePath) as? JsonObject ?: return
 
         val map = HashMap<String, Either<String, List<String>>>()
