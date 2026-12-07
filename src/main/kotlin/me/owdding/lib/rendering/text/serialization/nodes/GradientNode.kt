@@ -11,7 +11,14 @@ import me.owdding.lib.utils.GradientDirection
 import me.owdding.lib.utils.GradientProvider
 import net.minecraft.network.chat.Style
 
-public class GradientNode(nodes: Array<TextNode>, private val direction: GradientDirection, private val speed: Float, private val provider: GradientProvider) : ParentNode(*nodes) {
+public class GradientNode(
+    nodes: Array<TextNode>,
+    //~ if >= 26.4 'public' -> 'private' {
+    public val direction: GradientDirection,
+    public val speed: Float,
+    public val provider: GradientProvider,
+    //~}
+) : ParentNode(*nodes) {
     //? if < 26.4
     public constructor(nodes: Array<TextNode>, direction: OldGradientDirection, speed: Float, provider: OldGradientProvider): this(nodes, direction.asNewDirection(), speed, provider.asNew())
 

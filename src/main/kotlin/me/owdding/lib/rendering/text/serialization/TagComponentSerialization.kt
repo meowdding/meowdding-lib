@@ -23,8 +23,11 @@ import kotlin.jvm.optionals.getOrNull
 
 public object TagComponentSerialization : MeowddingLogger by MeowddingLib.featureLogger() {
 
-    internal val context: ParserContext = ParserContext.of()
-    internal val tagParser: TagParser by lazy {
+    //~ if >= 26.4 'public' -> 'internal'
+    public val context: ParserContext = ParserContext.of()
+
+    //~ if >= 26.4 'public' -> 'internal'
+    public val tagParser: TagParser by lazy {
         val default = TagRegistry.DEFAULT
         val copies = listOf(
             listOf(

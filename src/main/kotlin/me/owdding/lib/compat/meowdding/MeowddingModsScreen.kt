@@ -24,6 +24,7 @@ import net.minecraft.client.gui.components.AbstractWidget
 import net.minecraft.client.gui.layouts.FrameLayout
 import net.minecraft.client.gui.screens.Screen
 import net.minecraft.network.chat.Component
+import net.minecraft.resources.Identifier
 import tech.thatgravyboat.skyblockapi.api.events.base.Subscription
 import tech.thatgravyboat.skyblockapi.helpers.McClient
 import tech.thatgravyboat.skyblockapi.helpers.McFont
@@ -35,11 +36,12 @@ import tech.thatgravyboat.skyblockapi.utils.text.TextStyle.color
 import java.net.URI
 import kotlin.jvm.optionals.getOrNull
 
-internal class MeowddingModsScreen : Screen(Text.of("Meowdding Mods")) {
+//~ if >= 26.4 'public' -> 'internal'
+public class MeowddingModsScreen : Screen(Text.of("Meowdding Mods")) {
 
-    val background = MeowddingLib.id("background")
-    val maxFeatureWidth by lazy { (MeowddingFeatures.features.flatMap { it.value }.maxOfOrNull { McFont.width(it) } ?: 0) + 5 }
-    val modElementsWidth get() = width - maxFeatureWidth - 10
+    public val background: Identifier = MeowddingLib.id("background")
+    public val maxFeatureWidth: Int by lazy { (MeowddingFeatures.features.flatMap { it.value }.maxOfOrNull { McFont.width(it) } ?: 0) + 5 }
+    public val modElementsWidth: Int get() = width - maxFeatureWidth - 10
 
     override fun init() {
         val elements = MeowddingModsParser.mods.sortedByDescending { it.isInstalled }.map(::createElement)
@@ -155,7 +157,7 @@ internal class MeowddingModsScreen : Screen(Text.of("Meowdding Mods")) {
 
 
     @Module
-    companion object {
+    public companion object {
         @Subscription
         internal fun onCommand(event: MeowddingLibRegisterCommandsEvent) {
             event.registerWithCallback("versions") {

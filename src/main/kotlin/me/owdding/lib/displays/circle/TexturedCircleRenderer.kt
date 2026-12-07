@@ -17,7 +17,8 @@ import java.util.function.Supplier
 import com.mojang.blaze3d.vertex.BufferBuilder
 import com.mojang.blaze3d.vertex.ByteBufferBuilder
 
-internal class TexturedCircleRenderer : PictureInPictureRenderer<TexturedCircleState>() {
+//~ if >= 26.4 'public' -> 'internal'
+public class TexturedCircleRenderer : PictureInPictureRenderer<TexturedCircleState>() {
 
     override fun getRenderStateClass(): Class<TexturedCircleState> = TexturedCircleState::class.java
 
@@ -49,7 +50,7 @@ internal class TexturedCircleRenderer : PictureInPictureRenderer<TexturedCircleS
                 bufferBuilder.addVertex(scaledWidth, scaledHeight, 0f).setUv(1f, 1f).setColor(-1)
                 bufferBuilder.addVertex(scaledWidth, 0f, 0f).setUv(1f, -1f).setColor(-1)
 
-            //? 26.3
+                //? if 26.3
             }
             //? < 26.3
             //PipelineSubmit.builder(TexturedCirclePipeline.PIPELINE, bufferBuilder.buildOrThrow())
@@ -68,7 +69,8 @@ internal class TexturedCircleRenderer : PictureInPictureRenderer<TexturedCircleS
 
 }
 
-internal data class TexturedCircleState(
+//~ if >= 26.4 'public' -> 'internal'
+public data class TexturedCircleState(
     override val bounds: ScreenRectangle,
     override val scissorArea: ScreenRectangle?,
     override val pose: Matrix3x2f,

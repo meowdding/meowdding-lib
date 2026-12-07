@@ -23,7 +23,8 @@ import tech.thatgravyboat.skyblockapi.api.events.screen.ScreenKeyPressedEvent
 import tech.thatgravyboat.skyblockapi.helpers.McScreen
 import kotlin.jvm.optionals.getOrNull
 
-internal object REICompatability : REIClientPlugin {
+//~ if >= 26.4 'public' -> 'internal'
+public object REICompatability : REIClientPlugin {
 
     init {
         SkyBlockAPI.eventBus.register<ScreenKeyPressedEvent.Post> { event -> REIRuntimeCompatability.keyPressed(event) }

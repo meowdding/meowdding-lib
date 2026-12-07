@@ -254,7 +254,8 @@ public abstract class BaseRemoteStrings(private val repoFilePath: String) : Stri
 
     override fun resolve(path: String): StringGroup = StringGroupImpl(path, this)
 
-    internal fun register(delegate: CompletedDelegate<*>) {
+    //~ if >= 26.4 'public' -> 'internal'
+    public fun register(delegate: CompletedDelegate<*>) {
         validateKey(delegate.key)
         onRegister(delegate)
         list.add(delegate)
@@ -275,7 +276,8 @@ public abstract class BaseRemoteStrings(private val repoFilePath: String) : Stri
     }
 
     @Module
-    internal companion object {
+    //~ if >= 26.4 'public' -> 'internal'
+    public companion object {
         private val instances = mutableListOf<BaseRemoteStrings>()
 
         @Subscription

@@ -14,12 +14,13 @@ import net.minecraft.client.renderer.oit.OitPipelineSet
 
 public data class TextShaderInfo(val pipeline: PipelineResult, val texture: Identifier, val displayMode: Font.DisplayMode, val grayScale: Boolean)
 
-internal val TEXT_RENDER_TYPE_CACHE: (TextShaderInfo) -> RenderType = Util.memoize<TextShaderInfo, RenderType> {
+//~ if >= 26.4 'public' -> 'internal'
+public val TEXT_RENDER_TYPE_CACHE: (TextShaderInfo) -> RenderType = Util.memoize<TextShaderInfo, RenderType> {
     RenderType.create(
         "meowddinglib/font_shader",
         //~ if >= 26.3 'pipeline' -> 'pipeline.first'
         RenderSetup.builder(it.pipeline.first)
-            //? >= 26.3 {
+            //? if >= 26.3 {
             .apply {
                 setOitPipelines(it.pipeline.second ?: return@apply)
             }
@@ -40,7 +41,7 @@ public fun createTextRenderType(
     return TEXT_RENDER_TYPE_CACHE(TextShaderInfo(shader.getPipelines(mode, grayScale), location, mode, grayScale))
 }
 
-//? < 26.3 {
+//? if < 26.3 {
 /*public fun createTextRenderType(
     pipeline: RenderPipeline,
     location: Identifier,
@@ -65,9 +66,9 @@ public var MutableComponent.textShader: TextShader?
         this.withStyle(style.withTextShader(value))
     }
 
-//? < 26.3
+//? if < 26.3
 //public typealias PipelineResult = RenderPipeline
-//? >= 26.3
+//? if >= 26.3
 public typealias PipelineResult = Pair<RenderPipeline, OitPipelineSet?>
 
 public interface TextShader {
@@ -79,7 +80,7 @@ public interface TextShader {
     public val useWhite: Boolean get() = true
     public val hasShadow: Boolean? get() = null
 
-    //? < 26.3 {
+    //? if < 26.3 {
     //public fun getPipeline(mode: Font.DisplayMode?, grayScale: Boolean): RenderPipeline = getPipelines(mode, grayScale)
     //?}
     public fun getPipelines(mode: Font.DisplayMode?, grayScale: Boolean): PipelineResult = pipeline(mode, grayScale)

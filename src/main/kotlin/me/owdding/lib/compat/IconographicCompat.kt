@@ -9,7 +9,8 @@ import java.util.function.BiConsumer
 
 public data object IconographicCompat : MeowddingLogger by MeowddingLib.featureLogger() {
 
-    private var withItemCallback: ((item: ItemStack, runnable: () -> Unit) -> Unit) = { _, runnable -> runnable() }
+    //~ if >= 26.4 'public' -> 'private'
+    public var withItemCallback: ((item: ItemStack, runnable: () -> Unit) -> Unit) = { _, runnable -> runnable() }
 
     public fun withItem(item: ItemStack, runnable: () -> Unit) {
         withItemCallback(item, runnable)

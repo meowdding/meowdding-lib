@@ -12,9 +12,11 @@ import net.minecraft.network.chat.Style
 
 public class PrideGradientNode(
     children: Array<out TextNode>,
-    internal val gradient: PrideShader,
-    private val direction: GradientDirection,
-    internal val speed: Float,
+    //~ if >= 26.4 'public' -> 'private' {
+    public val gradient: PrideShader,
+    public val direction: GradientDirection,
+    public val speed: Float,
+    //~}
 ) : ParentNode(*children) {
     //? if < 26.4
     public constructor(children: Array<out TextNode>, gradient: PrideShader, direction: OldGradientDirection, speed: Float) : this(children, gradient, direction.asNewDirection(), speed)

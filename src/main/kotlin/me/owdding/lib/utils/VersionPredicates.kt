@@ -15,11 +15,13 @@ public class VersionInterval(internal val predicates: List<VersionPredicate>) {
 }
 
 public object VersionIntervalParser {
-    private const val INCLUSIVE_BEGIN = '['
-    private const val INCLUSIVE_END = ']'
-    private const val EXCLUSIVE_BEGIN = '('
-    private const val EXCLUSIVE_END = ')'
-    private const val DELIMITER = ';'
+    //~ if >= 26.4 'public' -> 'private' {
+    public const val INCLUSIVE_BEGIN: Char = '['
+    public const val INCLUSIVE_END: Char = ']'
+    public const val EXCLUSIVE_BEGIN: Char = '('
+    public const val EXCLUSIVE_END: Char = ')'
+    public const val DELIMITER: Char = ';'
+    //~}
 
     public fun parse(string: String): VersionInterval {
         var first: VersionPredicate? = null
