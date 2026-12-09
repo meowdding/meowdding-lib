@@ -36,6 +36,7 @@ import kotlin.reflect.KType
 @Module
 //~ if >= 26.4 'public' -> 'internal'
 public object MeowddingLib : MeowddingMod("meowdding-lib", loggerName = "MeowddingLib") {
+    internal var repoGeneration: Int = 0
     private var notifyAboutRepoLoad = false
 
     private val configurator = Configurator(MOD_ID)
@@ -72,6 +73,7 @@ public object MeowddingLib : MeowddingMod("meowdding-lib", loggerName = "Meowddi
     private fun finishRepoLoadingEvent() = McClient.runNextTick {
         debug("Finished loading repo!")
         FinishRepoLoadingEvent.post(SkyBlockAPI.eventBus)
+        repoGeneration++
         if (notifyAboutRepoLoad) {
             Text.of("Reloaded repo!", TextColor.PINK).sendWithPrefix()
             notifyAboutRepoLoad = false
