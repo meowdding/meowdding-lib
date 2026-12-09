@@ -2124,6 +2124,24 @@ public final class me/owdding/lib/repo/WhisperType : java/lang/Enum, me/owdding/
 	public static fun values ()[Lme/owdding/lib/repo/WhisperType;
 }
 
+public final class me/owdding/lib/utils/BoundLazy : kotlin/properties/PropertyDelegateProvider, kotlin/properties/ReadOnlyProperty {
+	public final fun component1 ()Lkotlin/jvm/functions/Function0;
+	public final fun component2 ()Lkotlin/jvm/functions/Function0;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getConstructor ()Lkotlin/jvm/functions/Function0;
+	public final fun getKey ()Lkotlin/jvm/functions/Function0;
+	public fun getValue (Ljava/lang/Object;Lkotlin/reflect/KProperty;)Ljava/lang/Object;
+	public fun hashCode ()I
+	public synthetic fun provideDelegate (Ljava/lang/Object;Lkotlin/reflect/KProperty;)Ljava/lang/Object;
+	public fun provideDelegate (Ljava/lang/Object;Lkotlin/reflect/KProperty;)Lme/owdding/lib/utils/BoundLazy;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class me/owdding/lib/utils/BoundLazyKt {
+	public static final fun boundLazy (Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;)Lme/owdding/lib/utils/BoundLazy;
+	public static final fun repoBoundLazy (Lkotlin/jvm/functions/Function0;)Lme/owdding/lib/utils/BoundLazy;
+}
+
 public final class me/owdding/lib/utils/CachedValue {
 	public static final field Companion Lme/owdding/lib/utils/CachedValue$Companion;
 	public synthetic fun <init> (JLkotlin/jvm/functions/Function0;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
