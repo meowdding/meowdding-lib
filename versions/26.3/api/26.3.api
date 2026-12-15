@@ -2791,8 +2791,6 @@ public abstract class me/owdding/lib/utils/strings/BaseRemoteStrings : me/owddin
 	public fun regex (Lkotlin/text/Regex;Ljava/lang/String;Ljava/lang/String;)Lme/owdding/lib/utils/strings/ElementDelegate;
 	public fun regexes ([Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lme/owdding/lib/utils/strings/ListElementDelegate;
 	public final fun register (Lme/owdding/lib/utils/strings/CompletedDelegate;)V
-	public final fun repoLoaded ()V
-	public final fun repoStartLoading ()V
 	public fun resolve (Ljava/lang/String;)Lme/owdding/lib/utils/strings/StringGroup;
 	public fun string (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lme/owdding/lib/utils/strings/ElementDelegate;
 	public fun strings ([Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lme/owdding/lib/utils/strings/ListElementDelegate;
