@@ -29,7 +29,7 @@ public class LanguageMixin {
     @Inject(method = "loadFromJson", at = @At(value = "INVOKE", target = "Lcom/google/gson/JsonObject;entrySet()Ljava/util/Set;", remap = false), cancellable = true)
     private static void loadFromJson(
         CallbackInfo ci,
-        @Share("meow") LocalRef<LanguageMetadata> metadata,
+        @Share("mliblanguagemetadata") LocalRef<LanguageMetadata> metadata,
         @Local JsonObject jsonObject,
         @Local(argsOnly = true) BiConsumer<String, String> output
     ) {
@@ -105,7 +105,7 @@ public class LanguageMixin {
         String key,
         Operation<String> original,
         @Local JsonObject jsonObject,
-        @Share("meow") LocalRef<LanguageMetadata> metadataRef
+        @Share("mliblanguagemetadata") LocalRef<LanguageMetadata> metadataRef
     ) {
         final LanguageMetadata languageMetadata = metadataRef.get();
         if (languageMetadata == null) {
