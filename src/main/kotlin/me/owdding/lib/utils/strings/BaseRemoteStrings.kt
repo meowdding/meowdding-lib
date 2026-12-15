@@ -199,15 +199,13 @@ public abstract class BaseRemoteStrings(public val repoFilePath: String) : Strin
     }
 
     @Subscription(StartRepoLoadingEvent::class, inherited = true)
-    //~ if >= 26.4 'public' -> 'private'
-    public fun repoStartLoading() {
+    private fun repoStartLoading() {
         stringOverwrites.clear()
         list.forEach(CompletedDelegate<*>::update)
     }
 
     @Subscription(FinishRepoLoadingEvent::class, inherited = true)
-    //~ if >= 26.4 'public' -> 'private'
-    public fun repoLoaded() {
+    private fun repoLoaded() {
         val data = RemoteRepo.getFileContentAsJson(repoFilePath) as? JsonObject ?: return
 
         val map = HashMap<String, Either<String, List<String>>>()
