@@ -1,5 +1,6 @@
 package me.owdding.lib.rendering.text.builtin
 
+//? if < 26.4 {
 import com.mojang.renderpearl.api.pipeline.BlendFunction
 import com.mojang.renderpearl.api.pipeline.ColorTargetState
 import com.mojang.renderpearl.api.pipeline.CompareOp
@@ -154,6 +155,7 @@ private val pipelineCreator0: (GradientTextShader, Font.DisplayMode?, Boolean) -
 }
 *///? }
 
+@Deprecated("Replaced with MeowddingChroma")
 public class GradientTextShader(
     public val gradient: NewGradientProvider,
     public val gradientDirection: GradientDirection,
@@ -245,7 +247,6 @@ public class GradientTextShader(
 
 }
 
-//? if < 26.4 {
 @Deprecated("Use the other gradient provider", replaceWith = ReplaceWith("me.owdding.lib.utils.GradientProvider"))
 public fun interface GradientProvider : MemoizeExtractor {
     public companion object {
@@ -260,4 +261,4 @@ public fun interface GradientProvider : MemoizeExtractor {
 
     override fun cacheType(): Any? = getColors()
 }
-//? }
+//?}

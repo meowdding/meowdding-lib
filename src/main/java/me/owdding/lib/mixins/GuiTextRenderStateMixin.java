@@ -1,5 +1,6 @@
 package me.owdding.lib.mixins;
 
+//? if <26.4 {
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import me.owdding.lib.accessor.FontPipelineHolder;
@@ -29,4 +30,4 @@ public class GuiTextRenderStateMixin {
         }
         return original.call();
     }
-}
+}//?}

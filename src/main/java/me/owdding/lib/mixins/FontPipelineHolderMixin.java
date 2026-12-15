@@ -1,5 +1,6 @@
 package me.owdding.lib.mixins;
 
+//? if <26.4 {
 import me.owdding.lib.accessor.FontPipelineHolder;
 import me.owdding.lib.rendering.text.TextShader;
 import org.spongepowered.asm.mixin.Mixin;
@@ -25,4 +26,4 @@ public class FontPipelineHolderMixin implements FontPipelineHolder {
     public void meowddinglib$setPipeline(TextShader pipeline) {
         this.meowddinglib$pipeline = pipeline;
     }
-}
+}//?}

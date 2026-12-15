@@ -1,5 +1,6 @@
 package me.owdding.lib.rendering.text.serialization.nodes
 
+//? if < 26.4 {
 import eu.pb4.placeholders.api.ParserContext
 import eu.pb4.placeholders.api.node.TextNode
 import eu.pb4.placeholders.api.node.parent.ParentNode
@@ -11,6 +12,7 @@ import me.owdding.lib.utils.GradientDirection
 import me.owdding.lib.utils.GradientProvider
 import net.minecraft.network.chat.Style
 
+@Deprecated("Replaced with MeowddingChroma")
 public class GradientNode(
     nodes: Array<TextNode>,
     //~ if >= 26.4 'public' -> 'private' {
@@ -28,4 +30,4 @@ public class GradientNode(
     override fun applyFormatting(style: Style, context: ParserContext): Style {
         return style.withTextShader(GradientTextShader(provider, direction, speed))
     }
-}
+}//?}

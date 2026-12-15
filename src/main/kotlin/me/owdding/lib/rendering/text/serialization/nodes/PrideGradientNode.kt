@@ -1,5 +1,6 @@
 package me.owdding.lib.rendering.text.serialization.nodes
 
+//? if < 26.4 {
 import eu.pb4.placeholders.api.ParserContext
 import eu.pb4.placeholders.api.node.TextNode
 import eu.pb4.placeholders.api.node.parent.ParentNode
@@ -10,6 +11,7 @@ import me.owdding.lib.rendering.text.withTextShader
 import me.owdding.lib.utils.GradientDirection
 import net.minecraft.network.chat.Style
 
+@Deprecated("Replaced with MeowddingChroma")
 public class PrideGradientNode(
     children: Array<out TextNode>,
     //~ if >= 26.4 'public' -> 'private' {
@@ -29,4 +31,4 @@ public class PrideGradientNode(
 
         return style.withTextShader(GradientTextShader(gradient.getColors(), direction, speed))
     }
-}
+}//?}

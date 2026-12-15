@@ -21,6 +21,7 @@ import net.minecraft.network.chat.TextColor
 import java.util.*
 import kotlin.jvm.optionals.getOrNull
 
+// TODO: idfk what to do with this
 public object TagComponentSerialization : MeowddingLogger by MeowddingLib.featureLogger() {
 
     //~ if >= 26.4 'public' -> 'internal'

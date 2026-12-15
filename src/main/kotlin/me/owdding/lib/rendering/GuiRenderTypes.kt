@@ -1,5 +1,6 @@
 package me.owdding.lib.rendering
 
+//? if < 26.4 {
 import com.mojang.blaze3d.systems.RenderSystem
 import com.mojang.blaze3d.vertex.VertexConsumer
 import com.mojang.renderpearl.api.pipeline.RenderPipeline
@@ -20,6 +21,7 @@ import org.joml.Matrix3x2f
 import org.joml.Vector4f
 import tech.thatgravyboat.skyblockapi.helpers.McClient
 
+@Deprecated("Replaced with MeowddingChroma")
 public object GuiRenderTypes {
 
     private val GUI_TEXTURED_GRADIENT = MemoizeUtil.memoize { colors: GradientProvider, speed: Float, direction: GradientDirection, grayscale: Boolean ->
@@ -94,4 +96,4 @@ public object GuiRenderTypes {
         colors: GradientProvider
     ): RenderPipeline = GUI_TEXTURED_GRADIENT(colors, speed, direction, grayscale)
 
-}
+}//?}

@@ -1,5 +1,6 @@
 package me.owdding.lib.mixins;
 
+//? if <26.4 {
 import me.owdding.lib.accessor.FontPipelineHolder;
 import me.owdding.lib.rendering.text.TextShaders;
 import net.minecraft.client.renderer.state.gui.GuiRenderState;
@@ -23,4 +24,4 @@ public class GuiRenderStateMixin {
 
         holder.meowddinglib$setPipeline(shader);
     }
-}
+}//?}

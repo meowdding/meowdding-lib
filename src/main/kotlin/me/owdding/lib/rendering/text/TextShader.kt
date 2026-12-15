@@ -1,5 +1,6 @@
 package me.owdding.lib.rendering.text
 
+//? if < 26.4 {
 import com.mojang.renderpearl.api.pipeline.RenderPipeline
 import net.minecraft.client.gui.Font
 import net.minecraft.client.renderer.rendertype.RenderSetup
@@ -12,8 +13,10 @@ import net.minecraft.util.Util
 //? >= 26.3
 import net.minecraft.client.renderer.oit.OitPipelineSet
 
+@Deprecated("Replaced with MeowddingChroma")
 public data class TextShaderInfo(val pipeline: PipelineResult, val texture: Identifier, val displayMode: Font.DisplayMode, val grayScale: Boolean)
 
+@Deprecated("Replaced with MeowddingChroma")
 //~ if >= 26.4 'public' -> 'internal'
 public val TEXT_RENDER_TYPE_CACHE: (TextShaderInfo) -> RenderType = Util.memoize<TextShaderInfo, RenderType> {
     RenderType.create(
@@ -32,6 +35,7 @@ public val TEXT_RENDER_TYPE_CACHE: (TextShaderInfo) -> RenderType = Util.memoize
     )
 }::apply
 
+@Deprecated("Replaced with MeowddingChroma")
 public fun createTextRenderType(
     shader: TextShader,
     location: Identifier,
@@ -42,7 +46,8 @@ public fun createTextRenderType(
 }
 
 //? if < 26.3 {
-/*public fun createTextRenderType(
+/*@Deprecated("Replaced with MeowddingChroma")
+public fun createTextRenderType(
     pipeline: RenderPipeline,
     location: Identifier,
     mode: Font.DisplayMode,
@@ -52,14 +57,17 @@ public fun createTextRenderType(
 }
 *///? }
 
+@Deprecated("Replaced with MeowddingChroma")
 public fun Style.textShader(): TextShader? {
     return this.`meowddinglib$getTextShader`()
 }
 
+@Deprecated("Replaced with MeowddingChroma")
 public fun Style.withTextShader(shader: TextShader?): Style {
     return this.`meowddinglib$withTextShader`(shader) ?: this
 }
 
+@Deprecated("Replaced with MeowddingChroma")
 public var MutableComponent.textShader: TextShader?
     get() = this.style.textShader()
     set(value) {
@@ -71,6 +79,7 @@ public var MutableComponent.textShader: TextShader?
 //? if >= 26.3
 public typealias PipelineResult = Pair<RenderPipeline, OitPipelineSet?>
 
+@Deprecated("Replaced with MeowddingChroma")
 public interface TextShader {
 
     public val id: Identifier
@@ -96,4 +105,4 @@ public interface TextShader {
     ): RenderType {
         return createTextRenderType(this, location, mode, grayScale)
     }
-}
+}//?}

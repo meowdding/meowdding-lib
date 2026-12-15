@@ -1,5 +1,6 @@
 package me.owdding.lib.mixins;
 
+//? if <26.4 {
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import me.owdding.lib.accessor.FontPipelineHolder;
@@ -49,4 +50,4 @@ public abstract class GlyphRenderTypesMixin implements TextShaderRenderTypeHolde
     public RenderType meowddinglib$createType(TextShader shader, Font.DisplayMode displayMode) {
         return TextShaderKt.createTextRenderType(shader, meowdding$texture, displayMode, meowdding$grayscale);
     }
-}
+}//?}

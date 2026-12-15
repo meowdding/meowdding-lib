@@ -235,6 +235,14 @@ dependencies {
         }
     }
 
+    api(versionedCatalog["meowdding.chroma"]) {
+        capabilities { requireCapability("me.owdding:chroma-${stonecutter.current.version}") }
+    }
+    "include"(versionedCatalog["meowdding.chroma"]) {
+        capabilities { requireCapability("me.owdding:chroma-${stonecutter.current.version}") }
+    }
+
+
     includeImplementation(versionedCatalog["keval"])
 
     implementation(versionedCatalog["fabric.language.kotlin"])
