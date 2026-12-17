@@ -12,6 +12,7 @@ public data class RegisterTextShaderEvent(
     //? if < 26.4
     private val newRegistry: (Identifier, MapCodec<out TextShader>) -> Unit,
 ) : SkyBlockEvent() {
+    @Deprecated("Replaced with MeowddingChroma")
     public fun register(id: Identifier, codec: MapCodec<out OldShader>) {
         val previous = oldRegistry.put(id, codec)
         if (previous != null) {
@@ -19,6 +20,7 @@ public data class RegisterTextShaderEvent(
         }
     }
 
+    @JvmName("registerNew")
     public fun register(id: Identifier, codec: MapCodec<out TextShader>) {
         newRegistry(id, codec)
     }
