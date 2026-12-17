@@ -33,11 +33,7 @@ public object TextShaders {
         activeShader = null
     }
 
-    private val codecRegistry by lazy {
-        val registry = mutableMapOf<Identifier, MapCodec<out TextShader>>()
-        RegisterTextShaderEvent(registry).post(SkyBlockAPI.eventBus)
-        registry
-    }
+    internal val codecRegistry = mutableMapOf<Identifier, MapCodec<out TextShader>>()
 
     public val CODEC: Codec<TextShader> = Identifier.CODEC.dispatch({ it.id }, { codecRegistry[it]!! })
 

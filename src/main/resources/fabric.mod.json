@@ -32,6 +32,12 @@
                 "adapter": "kotlin",
                 "value": "me.owdding.lib.compat.IconographicCompat::setupItemCompat"
             }
+        ],
+        "me.owdding.chroma.codecs": [
+            {
+                "adapter": "kotlin",
+                "value": "me.owdding.lib.rendering.text.TextCodecs"
+            }
         ]
     },
     "depends": {
