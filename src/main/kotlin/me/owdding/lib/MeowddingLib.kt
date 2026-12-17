@@ -1,5 +1,6 @@
 package me.owdding.lib
 
+import com.mojang.brigadier.arguments.StringArgumentType
 import com.mojang.serialization.Codec
 import com.teamresourceful.resourcefulconfig.api.client.ResourcefulConfigScreen
 import com.teamresourceful.resourcefulconfig.api.loader.Configurator
@@ -25,6 +26,7 @@ import org.spongepowered.asm.mixin.MixinEnvironment
 import tech.thatgravyboat.skyblockapi.api.SkyBlockAPI
 import tech.thatgravyboat.skyblockapi.api.events.base.Subscription
 import tech.thatgravyboat.skyblockapi.api.events.misc.RegisterCommandsEvent
+import tech.thatgravyboat.skyblockapi.api.events.misc.RegisterCommandsEvent.Companion.argument
 import tech.thatgravyboat.skyblockapi.helpers.McClient
 import tech.thatgravyboat.skyblockapi.utils.text.Text
 import tech.thatgravyboat.skyblockapi.utils.text.TextBuilder.append
@@ -38,6 +40,7 @@ import kotlin.reflect.KType
 public object MeowddingLib : MeowddingMod("meowdding-lib", loggerName = "MeowddingLib") {
     internal var repoGeneration: Int = 0
     private var notifyAboutRepoLoad = false
+    private var branch = "main"
 
     private val configurator = Configurator(MOD_ID)
     internal lateinit var config: ResourcefulConfig
@@ -80,11 +83,11 @@ public object MeowddingLib : MeowddingMod("meowdding-lib", loggerName = "Meowddi
         }
     }
 
-    private fun loadRepo() {
+    private fun loadRepo(branch: String = this.branch) {
         debug("Start loading repo")
         StartRepoLoadingEvent.post(SkyBlockAPI.eventBus)
         CompletableFuture.runAsync {
-            RemoteRepo.initialize(McClient.config.resolveSibling("meowdding-repo-cache"), callback = ::finishRepoLoadingEvent)
+            RemoteRepo.initialize(McClient.config.resolveSibling("meowdding-repo-cache"), version = branch, callback = ::finishRepoLoadingEvent)
         }
     }
 
@@ -103,6 +106,20 @@ public object MeowddingLib : MeowddingMod("meowdding-lib", loggerName = "Meowddi
                 Text.of("Reloading Repo!", TextColor.GREEN).sendWithPrefix()
                 RemoteRepo.invalidate()
                 notifyAboutRepoLoad = true
+                loadRepo()
+            }
+            thenCallback("branch branch", StringArgumentType.string()) {
+                RemoteRepo.uninitialize()
+                val previousBranch = branch
+                branch = argument<String>("branch")
+                Text.of("Switched branch from ") {
+                    color = TextColor.GRAY
+                    append(previousBranch, TextColor.GREEN)
+                    append(" to ")
+                    append(branch, TextColor.RED)
+                    notifyAboutRepoLoad = true
+
+                }.sendWithPrefix()
                 loadRepo()
             }
             thenCallback("backup") {
