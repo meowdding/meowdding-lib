@@ -1,5 +1,6 @@
 package me.owdding.lib.mixins;
 
+//? if <26.4 {
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -45,4 +46,4 @@ public class TextRenderablesMixin {
         }
         return original.call(instance, displayMode);
     }
-}
+}//?}

@@ -1,5 +1,6 @@
 package me.owdding.lib.rendering.text
 
+//? if < 26.4 {
 import com.mojang.serialization.Codec
 import com.mojang.serialization.MapCodec
 import com.teamresourceful.resourcefulconfig.api.types.info.Translatable
@@ -17,6 +18,7 @@ import tech.thatgravyboat.skyblockapi.api.events.base.Subscription
 import tech.thatgravyboat.skyblockapi.utils.text.Text
 
 @PreInitModule
+@Deprecated("Replaced with MeowddingChroma")
 public object TextShaders {
 
     public var activeShader: TextShader? = null
@@ -31,11 +33,7 @@ public object TextShaders {
         activeShader = null
     }
 
-    private val codecRegistry by lazy {
-        val registry = mutableMapOf<Identifier, MapCodec<out TextShader>>()
-        RegisterTextShaderEvent(registry).post(SkyBlockAPI.eventBus)
-        registry
-    }
+    internal val codecRegistry = mutableMapOf<Identifier, MapCodec<out TextShader>>()
 
     public val CODEC: Codec<TextShader> = Identifier.CODEC.dispatch({ it.id }, { codecRegistry[it]!! })
 
@@ -49,6 +47,7 @@ public object TextShaders {
     }
 }
 
+@Deprecated("Replaced with MeowddingChroma")
 public enum class PrideShader(colors: List<Int>, private val shader: GradientTextShader = GradientTextShader(colors)) : TextShader by shader, GradientProvider by shader.gradient, Translatable {
     RAINBOW(0xFF0000, 0xFF7F00, 0xFFFF00, 0x00FF00, 0x0000FF, 0x4B0082, 0x8B00FF),
     BISEXUAL(0xD60270, 0x9B4F96, 0x0038A8),
@@ -79,4 +78,4 @@ public enum class PrideShader(colors: List<Int>, private val shader: GradientTex
             event.register(ID, CODEC)
         }
     }
-}
+}//?}

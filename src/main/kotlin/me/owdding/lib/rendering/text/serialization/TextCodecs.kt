@@ -1,5 +1,6 @@
 package me.owdding.lib.rendering.text.serialization
 
+//? if < 26.4 {
 import com.mojang.datafixers.util.Either
 import com.mojang.serialization.Codec
 import com.mojang.serialization.MapCodec
@@ -24,6 +25,7 @@ import tech.thatgravyboat.skyblockapi.utils.text.Text
 import java.util.function.Function
 import kotlin.jvm.optionals.getOrNull
 
+@Deprecated("Replaced with MeowddingChroma")
 public object TextCodecs {
 
     internal fun createContentCodec(): MapCodec<ComponentContents> {
@@ -91,4 +93,4 @@ public object TextCodecs {
         )
     }
 
-}
+}//?}

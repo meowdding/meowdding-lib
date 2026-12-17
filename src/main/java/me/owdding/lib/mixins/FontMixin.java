@@ -1,5 +1,6 @@
 package me.owdding.lib.mixins;
 
+//? if <26.4 {
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
@@ -83,4 +84,4 @@ public class FontMixin {
         }
         return ARGB.color(ARGB.alpha(original), meowddinglib$shadow);
     }
-}
+}//?}

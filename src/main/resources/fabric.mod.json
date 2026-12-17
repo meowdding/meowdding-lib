@@ -1,55 +1,62 @@
 {
-  "schemaVersion": 1,
-  "id": "meowdding-lib",
-  "version": "${version}",
-  "name": "Meowdding-Lib",
-  "license": "MIT",
-  "environment": "client",
-  "mixins": [
-    "meowdding-lib.mixins.json"
-  ],
-  "entrypoints": {
-    "client": [
-      {
-        "value": "me.owdding.lib.MeowddingLib",
-        "adapter": "kotlin"
-      }
+    "schemaVersion": 1,
+    "id": "meowdding-lib",
+    "version": "${version}",
+    "name": "Meowdding-Lib",
+    "license": "MIT",
+    "environment": "client",
+    "mixins": [
+        "meowdding-lib.mixins.json"
     ],
-    "rei_client": [
-      {
-        "value": "me.owdding.lib.compat.REICompatability",
-        "adapter": "kotlin"
-      }
-    ],
-    "skyblock-item-list": [
-      {
-        "value": "me.owdding.lib.compat.SBILCompatability",
-        "adapter": "kotlin"
-      }
-    ],
-    "iconographic:imc/item": [
-      {
-        "adapter": "kotlin",
-        "value": "me.owdding.lib.compat.IconographicCompat::setupItemCompat"
-      }
-    ]
-  },
-  "depends": {
-    "fabricloader": ">=0.16.10",
-    "minecraft": "${minecraft_range}",
-    "fabric-api": "*",
-    "fabric-language-kotlin": ">=${fabric_lang_kotlin}",
-    "resourcefullib": ">=${rlib}",
-    "olympus": ">=${olympus}",
-    "skyblock-api": ">=${sbapi}",
-    "placeholder-api": ">=${placeholder_api}"
-  },
-  "accessWidener": "mlib.accesswidener",
-  "custom": {
-    "modmenu": {
-      "badges": [
-        "library"
-      ]
+    "entrypoints": {
+        "client": [
+            {
+                "value": "me.owdding.lib.MeowddingLib",
+                "adapter": "kotlin"
+            }
+        ],
+        "rei_client": [
+            {
+                "value": "me.owdding.lib.compat.REICompatability",
+                "adapter": "kotlin"
+            }
+        ],
+        "skyblock-item-list": [
+            {
+                "value": "me.owdding.lib.compat.SBILCompatability",
+                "adapter": "kotlin"
+            }
+        ],
+        "iconographic:imc/item": [
+            {
+                "adapter": "kotlin",
+                "value": "me.owdding.lib.compat.IconographicCompat::setupItemCompat"
+            }
+        ],
+        "me.owdding.chroma.codecs": [
+            {
+                "adapter": "kotlin",
+                "value": "me.owdding.lib.rendering.text.TextCodecs"
+            }
+        ]
+    },
+    "depends": {
+        "fabricloader": ">=0.16.10",
+        "minecraft": "${minecraft_range}",
+        "fabric-api": "*",
+        "fabric-language-kotlin": ">=${fabric_lang_kotlin}",
+        "resourcefullib": ">=${rlib}",
+        "olympus": ">=${olympus}",
+        "skyblock-api": ">=${sbapi}",
+        "placeholder-api": ">=${placeholder_api}",
+        "meowdding-chroma": ">=${chroma}"
+    },
+    "accessWidener": "mlib.accesswidener",
+    "custom": {
+        "modmenu": {
+            "badges": [
+                "library"
+            ]
+        }
     }
-  }
 }
