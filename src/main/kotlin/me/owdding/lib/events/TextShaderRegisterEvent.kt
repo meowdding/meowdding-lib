@@ -9,8 +9,8 @@ import tech.thatgravyboat.skyblockapi.api.events.base.SkyBlockEvent
 public data class RegisterTextShaderEvent(
     //? if < 26.4
     private val oldRegistry: MutableMap<Identifier, MapCodec<out OldShader>>,
-    //? if < 26.4
-    private val newRegistry: (Identifier, MapCodec<out TextShader>) -> Unit,
+    @IntroducedAt("4.3.11")
+    private val newRegistry: (Identifier, MapCodec<out TextShader>) -> Unit = {_, _ -> },
 ) : SkyBlockEvent() {
     @Deprecated("Replaced with MeowddingChroma")
     public fun register(id: Identifier, codec: MapCodec<out OldShader>) {
