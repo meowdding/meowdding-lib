@@ -314,7 +314,7 @@ kotlin {
     }
     sourceSets.all {
         languageSettings {
-            languageVersion = "2.5"
+            languageVersion = "2.4"
         }
     }
 }
