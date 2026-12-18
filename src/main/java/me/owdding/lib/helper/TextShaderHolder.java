@@ -14,6 +14,6 @@ public interface TextShaderHolder {
     default Style meowddinglib$withTextShader(TextShader shader) {
         throw new NotImplementedException("Implemented via mixins!");
     }
-}*///?} else
+}*///?} else {
 public interface TextShaderHolder {
-}
+}//?}
