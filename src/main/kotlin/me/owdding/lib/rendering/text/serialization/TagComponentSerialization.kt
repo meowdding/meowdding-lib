@@ -10,7 +10,6 @@ import me.owdding.chroma.gradient.textShader
 import me.owdding.chroma.gradient.util.GradientDirection
 import me.owdding.chroma.gradient.util.GradientShader
 import me.owdding.lib.MeowddingLib
-import me.owdding.lib.rendering.text.builtin.GradientTextShader
 import me.owdding.lib.utils.MeowddingLogger
 import me.owdding.lib.utils.MeowddingLogger.Companion.featureLogger
 import net.minecraft.ChatFormatting
@@ -18,13 +17,17 @@ import net.minecraft.network.chat.Component
 import net.minecraft.network.chat.Style
 import java.util.*
 
+//? if < 26.4
+//import me.owdding.lib.rendering.text.builtin.GradientTextShader
+import kotlin.collections.contentEquals
+
 public object TagComponentSerialization : MeowddingLogger by MeowddingLib.featureLogger() {
 
     //~ if >= 26.4 'public' -> 'internal'
-    public val context: ParserContext = ParserContext.of()
+    internal val context: ParserContext = ParserContext.of()
 
     //~ if >= 26.4 'public' -> 'internal'
-    public val tagParser: TagParser by lazy {
+    internal val tagParser: TagParser by lazy {
         val default = TagRegistry.DEFAULT
         val copies = listOf(
             listOf(
@@ -52,9 +55,7 @@ public object TagComponentSerialization : MeowddingLogger by MeowddingLib.featur
                 }
                 this.add(tag)
             }
-            add(
-                GradientNode.tag
-            )
+            add(GradientNode.tag)
 
             PrideGradientNode.prideTags.forEach(::add)
         }.build()
@@ -145,6 +146,36 @@ public object TagComponentSerialization : MeowddingLogger by MeowddingLib.featur
                 is PrideShader -> list.add(shader.name.lowercase())
             }
         }
+        //? if < 26.4 {
+        /*else if (this.`meowddinglib$getTextShader`() != null) {
+            when (val shader = this.`meowddinglib$getTextShader`()) {
+                is GradientTextShader if PrideShader.entries.any {
+                    it.getColors().toIntArray().contentEquals(shader.gradientProvider.getColors().toIntArray())
+                } -> {
+                    val gradient = PrideShader.entries.first { it.getColors().toIntArray().contentEquals(shader.gradientProvider.getColors().toIntArray()) }
+                    list.add(
+                        buildString {
+                            append(gradient.name.lowercase())
+                            shader.serializeProperties().takeUnless { it.isEmpty() }?.let(::append)
+                        },
+                    )
+                }
+
+                is GradientTextShader -> list.add(
+                    buildString {
+                        append("gradient")
+
+                        shader.serializeProperties().takeUnless { it.isEmpty() }?.let(::append)
+
+                        for (i in shader.gradientProvider.getColors()) {
+                            append(" #").append(i.toHexString().dropWhile { char -> char == '0' }.takeUnless { it.isEmpty() } ?: "0")
+                        }
+                    },
+                )
+
+                is me.owdding.lib.rendering.text.PrideShader -> list.add(shader.name.lowercase())
+            }
+        }*///?}
 
         if (isBold) list.add("bold")
         if (isItalic) list.add("italic")
@@ -165,7 +196,7 @@ public object TagComponentSerialization : MeowddingLogger by MeowddingLib.featur
     }
 
     //? if < 26.4 {
-    public fun GradientTextShader.serializeProperties(): String = buildString {
+    /*public fun GradientTextShader.serializeProperties(): String = buildString {
         if (gradientDirection != me.owdding.lib.utils.GradientDirection.RIGHT) {
             append(" dir:").append(direction.name.lowercase())
         }
@@ -173,7 +204,7 @@ public object TagComponentSerialization : MeowddingLogger by MeowddingLib.featur
             append(" speed:").append(speed.toString().removeSuffix(".0"))
         }
     }
-    //? }
+    *///? }
 
     public fun deserialize(text: String): Component = tagParser.parseComponent(text, context)
 

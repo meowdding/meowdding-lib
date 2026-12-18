@@ -56,7 +56,8 @@ public object Overlays {
             graphics.pushPop {
                 graphics.translate(it.alignedX, y.toFloat())
                 graphics.scale(it.position.scale, it.position.scale)
-                it.extract(graphics, mouseX.toInt(), mouseY.toInt(), event.partialTicks)
+                //~ if >= 26.4 ', mouseX.toInt(), mouseY.toInt(), event.partialTicks)' -> ')'
+                it.extract(graphics)
             }
 
             val rect = it.editBounds * it.position.scale

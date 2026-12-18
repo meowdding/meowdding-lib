@@ -24,7 +24,7 @@ public class MeowddingFolderStorageData<T : Any> internal constructor(
     }
 
     //~ if >= 26.4 'public' -> 'internal'
-    public fun load() {
+    internal fun load() {
         this.storages.putAll(
             files().mapNotNull {
                 val id = it.nameWithoutExtension

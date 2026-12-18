@@ -37,7 +37,7 @@ import kotlin.reflect.KType
 
 @Module
 //~ if >= 26.4 'public' -> 'internal'
-public object MeowddingLib : MeowddingMod("meowdding-lib", loggerName = "MeowddingLib") {
+internal object MeowddingLib : MeowddingMod("meowdding-lib", loggerName = "MeowddingLib") {
     internal var repoGeneration: Int = 0
     private var notifyAboutRepoLoad = false
     private var branch = "main"
@@ -69,9 +69,9 @@ public object MeowddingLib : MeowddingMod("meowdding-lib", loggerName = "Meowddi
     override fun <T : Any> getCodec(type: KType): Codec<T> = MeowddingLibCodecs.getCodec(type).unsafeCast()
 
     //? if < 26.4 {
-    @Deprecated("Use getCodec(KType) instead. This will be removed on 26.4")
+    /*@Deprecated("Use getCodec(KType) instead. This will be removed on 26.4")
     override fun <T : Any> getCodec(clazz: Class<T>): Codec<T> = MeowddingLibCodecs.getCodec(clazz).unsafeCast()
-    //?}
+    *///?}
 
     private fun finishRepoLoadingEvent() = McClient.runNextTick {
         debug("Finished loading repo!")

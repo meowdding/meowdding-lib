@@ -24,9 +24,9 @@ import com.mojang.blaze3d.systems.RenderSystem
 import com.mojang.renderpearl.api.textures.GpuTextureView
 
 //~ if >= 26.4 'public' -> 'internal'
-public class ItemStateRenderer : PictureInPictureRenderer<ItemStateRenderer.State>() {
+internal class ItemStateRenderer : PictureInPictureRenderer<ItemStateRenderer.State>() {
 
-    //? < 26.3
+    //? if < 26.3
     //private var textureView: GpuTextureView? = null
     private var lastState: State? = null
 
@@ -36,7 +36,7 @@ public class ItemStateRenderer : PictureInPictureRenderer<ItemStateRenderer.Stat
 
     override fun renderToTexture(state: State, stack: PoseStack, submitNodeCollector: SubmitNodeCollector) {
         this.lastState = state
-        //? < 26.3
+        //? if < 26.3
         //this.textureView = RenderSystem.outputColorTextureOverride
 
         stack.scale(1f, -1f, -1f)
@@ -64,7 +64,7 @@ public class ItemStateRenderer : PictureInPictureRenderer<ItemStateRenderer.Stat
     override fun getTextureLabel(): String = "meowdding_lib_item_state"
 
     //~ if >= 26.4 'public' -> 'internal'
-    public data class State @JvmOverloads constructor(public val state: GuiItemRenderState, public val x1: Int? = null, public val y1: Int? = null) :
+    internal data class State @JvmOverloads constructor(internal val state: GuiItemRenderState, internal val x1: Int? = null, internal val y1: Int? = null) :
         OlympusPictureInPictureRenderState<State> {
         override fun getFactory(): Supplier<PictureInPictureRenderer<State>> = Supplier { ItemStateRenderer() }
 

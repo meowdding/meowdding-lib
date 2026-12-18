@@ -31,7 +31,7 @@ import tech.thatgravyboat.skyblockapi.utils.text.TextStyle.onClick
 
 @Module
 //~ if >= 26.4 'public' -> 'internal'
-public object EnchantmentGuideParser {
+internal object EnchantmentGuideParser {
 
     private val enabled by debugToggle("enchantment_guide_parser", "Parses Enchantment Data from the Enchantment Guide")
 

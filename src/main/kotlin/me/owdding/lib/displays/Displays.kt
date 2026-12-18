@@ -376,7 +376,10 @@ public object Displays {
             override fun getWidth(): Int = if (width == -1) renderable.width else width
             override fun getHeight(): Int = if (height == -1) renderable.height else height
             override fun extract(graphics: GuiGraphicsExtractor) {
-                renderable.extractRenderState(graphics, -1, -1, 0f)
+                //? if >= 26.4
+                graphics.extractWithoutMouse { renderable.extractRenderState(graphics) }
+                //? else
+                //renderable.extractRenderState(graphics, -1, -1, 0f)
             }
         }
     }

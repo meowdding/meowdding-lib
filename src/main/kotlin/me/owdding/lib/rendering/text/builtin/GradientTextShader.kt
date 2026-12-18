@@ -1,11 +1,11 @@
 package me.owdding.lib.rendering.text.builtin
 
 //? if < 26.4 {
-import com.mojang.renderpearl.api.pipeline.BlendFunction
+/*import com.mojang.renderpearl.api.pipeline.BlendFunction
 import com.mojang.renderpearl.api.pipeline.ColorTargetState
 import com.mojang.renderpearl.api.pipeline.CompareOp
 import com.mojang.renderpearl.api.pipeline.DepthStencilState
-import com.mojang.renderpearl.api.pipeline.RenderPipeline
+import com.mojang.blaze3d.pipeline.RenderPipeline
 import com.mojang.serialization.Codec
 import com.mojang.serialization.MapCodec
 import com.mojang.serialization.codecs.RecordCodecBuilder
@@ -18,7 +18,7 @@ import me.owdding.lib.rendering.text.PipelineResult
 import me.owdding.lib.rendering.text.TextShader
 import me.owdding.lib.utils.MemoizeUtil
 import net.minecraft.client.gui.Font
-import net.minecraft.client.renderer.RenderPipelines
+import net.minecraft.client.renderer.pipeline.RenderPipelines
 import net.minecraft.network.chat.TextColor
 import net.minecraft.resources.Identifier
 import net.minecraft.util.ARGB
@@ -29,11 +29,11 @@ import com.mojang.renderpearl.api.pipeline.BindGroupLayout
 import me.owdding.lib.utils.MemoizeExtractor
 
 //? if >= 26.4
-//import me.owdding.lib.utils.GradientProvider
-//? >= 26.3
+import me.owdding.lib.utils.GradientProvider
+//? if >= 26.3
 import net.minecraft.client.renderer.oit.OitPipelineSet
 
-//? >= 26.3 {
+//? if >= 26.3 {
 private val pipelineCreator0: (GradientTextShader, Font.DisplayMode?, Boolean) -> Pair<RenderPipeline, OitPipelineSet?> =
     MemoizeUtil.memoize { shader, displayMode, grayscale ->
         val location = MeowddingLib.id("gradient_text/${displayMode?.name?.lowercase()}${if (grayscale) "_grayscale" else ""}")
@@ -96,7 +96,7 @@ private val pipelineCreator0: (GradientTextShader, Font.DisplayMode?, Boolean) -
             RenderPipeline.builder(snippet).withColorTargetState(ColorTargetState(BlendFunction.TRANSLUCENT)).withLocation(location).build(),
         ) to RenderPipelines.register(OitPipelineSet.builder("meowdding/gradient_text_shader", builder).build())
     }
-//? } = 26.2 {
+//? } elif 26.2 {
 /*private val layout = BindGroupLayout.builder()
     .build()
 
@@ -163,7 +163,7 @@ public class GradientTextShader(
 ) : TextShader {
 
     //? if < 26.4 {
-    @Deprecated("Use GradientDirection instead", level = DeprecationLevel.HIDDEN)
+    /*@Deprecated("Use GradientDirection instead", level = DeprecationLevel.HIDDEN)
     public constructor(gradientProvider: GradientProvider, direction: Direction, speed: Float) : this(gradientProvider.asNew(), direction.asNewDirection(), speed)
     @Deprecated("Use GradientDirection instead", level = DeprecationLevel.HIDDEN)
     public constructor(colors: List<Int>, direction: Direction = Direction.RIGHT, speed: Float = 1f) : this({ colors }, direction.asNewDirection(), speed)
@@ -172,7 +172,7 @@ public class GradientTextShader(
     @Deprecated("Use GradientDirection instead", level = DeprecationLevel.HIDDEN)
     public constructor(gradientProvider: GradientProvider) : this(gradientProvider.asNew())
 
-    //? }
+    *///? }
 
     public constructor(gradientProvider: NewGradientProvider) : this(gradientProvider, GradientDirection.RIGHT, 1f)
     public constructor(colors: List<Int>) : this({ colors })
@@ -186,8 +186,8 @@ public class GradientTextShader(
     override val hasShadow: Boolean get() = true
 
     // moved to src/main/kotlin/me/owdding/lib/utils/GradientUtils.kt
-    //? < 26.4 {
-    public val gradientProvider: GradientProvider = { gradient.getColors() }
+    //? if < 26.4 {
+    /*public val gradientProvider: GradientProvider = { gradient.getColors() }
     public val direction: Direction = gradientDirection.toOld() ?: Direction.RIGHT
 
     @Deprecated("Use GradientDirection instead")
@@ -207,9 +207,9 @@ public class GradientTextShader(
 
         public fun asNewDirection(): GradientDirection = direction
     }
-    //? }
+    *///? }
 
-    //? 26.1
+    //? if 26.1
     //override val pipeline: RenderPipeline = pipelineCreator0(this)
 
     override val pipeline: (Font.DisplayMode?, Boolean) -> PipelineResult = { first, second -> pipelineCreator0(this, first, second) }
@@ -261,4 +261,4 @@ public fun interface GradientProvider : MemoizeExtractor {
 
     override fun cacheType(): Any? = getColors()
 }
-//?}
+*///?}

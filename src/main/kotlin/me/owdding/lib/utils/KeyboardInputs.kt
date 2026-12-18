@@ -120,7 +120,8 @@ public open class MeowddingKeybind(
     public val isDown: Boolean get() = key.isDown
 
     //? if >= 26.3
-    public fun matches(key: Int): Boolean = this.key.matches(KeyEvent(key, 0, 0))
+    //~ if >= 26.4 'KeyEvent(key, 0, 0)' -> 'KeyEvent(key, 0, 0, false)'
+    public fun matches(key: Int): Boolean = this.key.matches(KeyEvent(key, 0, 0, false))
     //? else {
     /*@JvmOverloads
     public fun matches(key: Int, scancode: Int = 0): Boolean = this.key.matches(KeyEvent(key, scancode, 0))

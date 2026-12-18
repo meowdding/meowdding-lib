@@ -1,3 +1,4 @@
+//~gui_extraction
 package me.owdding.lib.overlays
 
 import com.mojang.blaze3d.platform.InputConstants
@@ -44,17 +45,20 @@ public class OverlayScreen(private val overlay: Overlay, private val parent: Scr
     private var relativeX = 0
     private var relativeY = 0
 
-    override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTicks: Float) {
-        super.extractRenderState(graphics, mouseX, mouseY, partialTicks)
+    override fun extractRenderState(graphics: GuiGraphicsExtractor) {
+        super.extractRenderState(graphics)
         val (_, y) = overlay.position
         val x = overlay.alignedX.toInt()
         val (width, height) = overlay.bounds * overlay.position.scale
 
-        val hovered = mouseX - x in 0..width && mouseY - y in 0..height
+        //~ if >= 26.4 'mouseX' -> 'graphics.mouseX()', 'mouseY' -> 'graphics.mouseY()'
+        val hovered = graphics.mouseX() - x in 0..width && graphics.mouseY() - y in 0..height
         graphics.pushPop {
             graphics.translate(overlay.alignedX, y.toFloat())
             graphics.scale(overlay.position.scale, overlay.position.scale)
-            overlay.extract(graphics, mouseX, mouseY, partialTicks)
+
+            //~ if >= 26.4 ', mouseX, mouseY, partialTicks)' -> ')'
+            overlay.extract(graphics)
         }
         if (hovered) {
             graphics.drawFilledBox(x, y, width, height, 0x50000000)
@@ -96,7 +100,8 @@ public class OverlayScreen(private val overlay: Overlay, private val parent: Scr
         }
     }
 
-    override fun extractBackground(guiGraphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTick: Float) {
+    //~ if >= 26.4 ', mouseX: Int, mouseY: Int, partialTick: Float)' -> ')'
+    override fun extractBackground(guiGraphics: GuiGraphicsExtractor) {
         this.extractMenuBackground(guiGraphics)
     }
 

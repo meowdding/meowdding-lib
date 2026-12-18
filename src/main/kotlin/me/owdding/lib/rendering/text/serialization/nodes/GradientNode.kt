@@ -1,7 +1,7 @@
 package me.owdding.lib.rendering.text.serialization.nodes
 
 //? if < 26.4 {
-import eu.pb4.placeholders.api.ParserContext
+/*import eu.pb4.placeholders.api.ParserContext
 import eu.pb4.placeholders.api.node.TextNode
 import eu.pb4.placeholders.api.node.parent.ParentNode
 import me.owdding.lib.rendering.text.builtin.GradientProvider as OldGradientProvider
@@ -16,13 +16,13 @@ import net.minecraft.network.chat.Style
 public class GradientNode(
     nodes: Array<TextNode>,
     //~ if >= 26.4 'public' -> 'private' {
-    public val direction: GradientDirection,
-    public val speed: Float,
-    public val provider: GradientProvider,
+    private val direction: GradientDirection,
+    private val speed: Float,
+    private val provider: GradientProvider,
     //~}
 ) : ParentNode(*nodes) {
     //? if < 26.4
-    public constructor(nodes: Array<TextNode>, direction: OldGradientDirection, speed: Float, provider: OldGradientProvider): this(nodes, direction.asNewDirection(), speed, provider.asNew())
+    //public constructor(nodes: Array<TextNode>, direction: OldGradientDirection, speed: Float, provider: OldGradientProvider): this(nodes, direction.asNewDirection(), speed, provider.asNew())
 
     public fun getDirection(): OldGradientDirection = direction.toOld() ?: OldGradientDirection.RIGHT
     public fun getProvider(): OldGradientProvider = { provider.getColors() }
@@ -30,4 +30,4 @@ public class GradientNode(
     override fun applyFormatting(style: Style, context: ParserContext): Style {
         return style.withTextShader(GradientTextShader(provider, direction, speed))
     }
-}//?}
+}*///?}

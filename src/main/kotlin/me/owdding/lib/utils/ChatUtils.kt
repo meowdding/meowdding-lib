@@ -1,7 +1,7 @@
 package me.owdding.lib.utils
 
-import me.owdding.lib.rendering.text.PrideShader
-import me.owdding.lib.rendering.text.textShader
+import me.owdding.chroma.gradient.PrideShader
+import me.owdding.chroma.gradient.textShader
 import net.minecraft.network.chat.Component
 import tech.thatgravyboat.skyblockapi.utils.text.CommonText
 import tech.thatgravyboat.skyblockapi.utils.text.Text

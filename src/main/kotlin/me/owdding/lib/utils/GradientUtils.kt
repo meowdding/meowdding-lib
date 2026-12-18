@@ -1,7 +1,7 @@
 package me.owdding.lib.utils
 
 //? if < 26.4 {
-import com.mojang.serialization.Codec
+/*import com.mojang.serialization.Codec
 import me.owdding.lib.rendering.text.builtin.GradientTextShader
 import org.joml.Vector2f
 import tech.thatgravyboat.skyblockapi.utils.extentions.toFormattedName
@@ -36,6 +36,6 @@ public enum class GradientDirection(public val vec: Vector2f) {
     override fun toString(): String = formattedName
 
     //? if < 26.4
-    @Suppress("DEPRECATION")
+    //@Suppress("DEPRECATION")
     public fun toOld(): GradientTextShader.Direction? = GradientTextShader.Direction.entries.find { it.direction == this }
-}//?}
+}*///?}

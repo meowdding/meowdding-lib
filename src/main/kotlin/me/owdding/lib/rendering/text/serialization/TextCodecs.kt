@@ -1,7 +1,7 @@
 package me.owdding.lib.rendering.text.serialization
 
 //? if < 26.4 {
-import com.mojang.datafixers.util.Either
+/*import com.mojang.datafixers.util.Either
 import com.mojang.serialization.Codec
 import com.mojang.serialization.MapCodec
 import com.mojang.serialization.codecs.RecordCodecBuilder
@@ -93,4 +93,4 @@ public object TextCodecs {
         )
     }
 
-}//?}
+}*///?}

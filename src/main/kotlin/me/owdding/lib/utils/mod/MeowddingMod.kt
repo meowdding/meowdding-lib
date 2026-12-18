@@ -40,14 +40,14 @@ public abstract class MeowddingMod(
 
     @Suppress("UNCHECKED_CAST", "DEPRECATION")
     //~ if >= 26.4 'open' -> 'abstract'
-    public open fun <T : Any> getCodec(type: KType): Codec<T>
-        //? if <= 26.4
-        = getCodec((type.classifier as KClass<T>).java)
+    public abstract fun <T : Any> getCodec(type: KType): Codec<T>
+    //? if < 26.4
+    //= getCodec((type.classifier as KClass<T>).java)
 
     //? if < 26.4 {
-    @Deprecated("Use getCodec(KType) instead. This will be removed on 26.4")
+    /*@Deprecated("Use getCodec(KType) instead. This will be removed on 26.4")
     public abstract fun <T : Any> getCodec(clazz: Class<T>): Codec<T>
-    //?}
+    *///?}
 
     public fun <T : Any> registerEvents(list: Iterable<T>): Unit = list.forEach(SkyBlockAPI.eventBus::register)
 

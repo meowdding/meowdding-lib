@@ -1,13 +1,12 @@
 package me.owdding.lib.displays.circle
 
-
 import me.owdding.lib.displays.Display
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.navigation.ScreenRectangle
 import net.minecraft.resources.Identifier
 
 //~ if >= 26.4 'public' -> 'internal'
-public class TexturedCircleDisplay(@JvmField public val width: Int, @JvmField public val height: Int, private val texture: Identifier) : Display {
+internal class TexturedCircleDisplay(@JvmField internal val width: Int, @JvmField internal val height: Int, private val texture: Identifier) : Display {
     override fun getHeight(): Int = height
     override fun getWidth(): Int = width
 

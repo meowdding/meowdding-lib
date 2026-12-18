@@ -37,7 +37,7 @@ import java.net.URI
 import kotlin.jvm.optionals.getOrNull
 
 //~ if >= 26.4 'public' -> 'internal'
-public class MeowddingModsScreen : Screen(Text.of("Meowdding Mods")) {
+internal class MeowddingModsScreen : Screen(Text.of("Meowdding Mods")) {
 
     public val background: Identifier = MeowddingLib.id("background")
     public val maxFeatureWidth: Int by lazy { (MeowddingFeatures.features.flatMap { it.value }.maxOfOrNull { McFont.width(it) } ?: 0) + 5 }

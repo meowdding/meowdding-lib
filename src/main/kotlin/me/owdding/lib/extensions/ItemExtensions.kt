@@ -18,7 +18,8 @@ public fun ItemStack.withoutTooltip(): ItemStack = withTooltip()
 public fun ItemStack.withTooltip(init: TooltipBuilder.() -> Unit = {}): ItemStack {
     val builder = TooltipBuilder().apply(init).lines()
     when {
-        builder.isEmpty() -> this.set(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay(true, ObjectSortedSets.emptySet()))
+        //~ if >= 26.4 'true, ' -> 'true, false, '
+        builder.isEmpty() -> this.set(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay(true, false, ObjectSortedSets.emptySet()))
         builder.size == 1 -> this.set(
             DataComponents.CUSTOM_NAME,
             builder.first().copy().apply {

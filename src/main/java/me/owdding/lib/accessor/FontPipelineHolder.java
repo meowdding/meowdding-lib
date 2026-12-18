@@ -1,6 +1,7 @@
 package me.owdding.lib.accessor;
 
-import me.owdding.lib.rendering.text.TextShader;
+//? if <26.4 {
+/*import me.owdding.lib.rendering.text.TextShader;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import org.jetbrains.annotations.Nullable;
@@ -25,4 +26,4 @@ public interface FontPipelineHolder {
         RenderType meowddinglib$createType(TextShader shader, Font.DisplayMode displayMode);
 
     }
-}
+}*///?}

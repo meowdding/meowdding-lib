@@ -10,7 +10,7 @@ import tech.thatgravyboat.skyblockapi.utils.extentions.filterValuesNotNull
 
 @Module
 //~ if >= 26.4 'public' -> 'internal'
-public object MeowddingFeatures {
+internal object MeowddingFeatures {
     public val configurators: Map<MeowddingMod, ResourcefulConfig> by lazy {
         @Suppress("UnstableApiUsage")
         MeowddingModsParser.mods.associateWith { mod ->

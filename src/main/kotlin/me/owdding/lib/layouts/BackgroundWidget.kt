@@ -1,3 +1,4 @@
+//~gui_extraction
 package me.owdding.lib.layouts
 
 import earth.terrarium.olympus.client.components.base.BaseParentWidget
@@ -44,10 +45,10 @@ public class BackgroundWidget(backgroundWidget: LayoutElement, widget: LayoutEle
     override fun getWidth(): Int = body.width + padding * 2
     override fun getHeight(): Int = body.height + padding * 2
 
-    override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTicks: Float) {
+    override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor) {
         background.setPosition(this.x, this.y)
         body.setPosition(this.x + padding, this.y + padding)
 
-        super.extractWidgetRenderState(graphics, mouseX, mouseY, partialTicks)
+        super.extractWidgetRenderState(graphics)
     }
 }

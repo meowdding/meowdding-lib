@@ -14,7 +14,7 @@ import tech.thatgravyboat.skyblockapi.api.SkyBlockAPI
 import java.util.Optional
 
 //~ if >= 26.4 'public' -> 'internal'
-public object SBILCompatability : Plugin {
+internal object SBILCompatability : Plugin {
 
     override fun registerExclusionZones(exclusionZoneManager: ExclusionZoneManager) {
         exclusionZoneManager.addProvider(Screen::class.java) { screen ->

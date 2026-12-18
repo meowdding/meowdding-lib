@@ -39,9 +39,10 @@ public interface Overlay {
             return Rect(alignedX.toInt(), y, bounds.first, bounds.second)
         }
 
-    public fun extract(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {}
-
-    public fun extract(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTicks: Float): Unit = extract(graphics, mouseX, mouseY)
+    //~ if >= 26.4 'GuiGraphicsExtractor, mouseX: Int, mouseY: Int)' -> 'GuiGraphicsExtractor)'
+    public fun extract(graphics: GuiGraphicsExtractor) {}
+    //? if < 26.4
+    //public fun extract(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTicks: Float): Unit = extract(graphics, mouseX, mouseY)
 
     public fun onRightClick(): Unit = ContextMenu.open {
         it.dangerButton(Text.translatable("mlib.overlay.edit.reset")) {

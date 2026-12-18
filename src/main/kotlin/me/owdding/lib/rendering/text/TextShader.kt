@@ -1,7 +1,7 @@
 package me.owdding.lib.rendering.text
 
 //? if < 26.4 {
-import com.mojang.renderpearl.api.pipeline.RenderPipeline
+/*import com.mojang.blaze3d.pipeline.RenderPipeline
 import net.minecraft.client.gui.Font
 import net.minecraft.client.renderer.rendertype.RenderSetup
 import net.minecraft.client.renderer.rendertype.RenderType
@@ -10,7 +10,7 @@ import net.minecraft.network.chat.Style
 import net.minecraft.resources.Identifier
 import net.minecraft.util.Util
 
-//? >= 26.3
+//? if >= 26.3
 import net.minecraft.client.renderer.oit.OitPipelineSet
 
 @Deprecated("Replaced with MeowddingChroma")
@@ -18,7 +18,7 @@ public data class TextShaderInfo(val pipeline: PipelineResult, val texture: Iden
 
 @Deprecated("Replaced with MeowddingChroma")
 //~ if >= 26.4 'public' -> 'internal'
-public val TEXT_RENDER_TYPE_CACHE: (TextShaderInfo) -> RenderType = Util.memoize<TextShaderInfo, RenderType> {
+internal val TEXT_RENDER_TYPE_CACHE: (TextShaderInfo) -> RenderType = Util.memoize<TextShaderInfo, RenderType> {
     RenderType.create(
         "meowddinglib/font_shader",
         //~ if >= 26.3 'pipeline' -> 'pipeline.first'
@@ -90,8 +90,8 @@ public interface TextShader {
     public val hasShadow: Boolean? get() = null
 
     //? if < 26.3 {
-    //public fun getPipeline(mode: Font.DisplayMode?, grayScale: Boolean): RenderPipeline = getPipelines(mode, grayScale)
-    //?}
+    /*public fun getPipeline(mode: Font.DisplayMode?, grayScale: Boolean): RenderPipeline = getPipelines(mode, grayScale)
+    *///?}
     public fun getPipelines(mode: Font.DisplayMode?, grayScale: Boolean): PipelineResult = pipeline(mode, grayScale)
 
     public fun getRenderType(
@@ -105,4 +105,4 @@ public interface TextShader {
     ): RenderType {
         return createTextRenderType(this, location, mode, grayScale)
     }
-}//?}
+}*///?}

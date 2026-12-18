@@ -126,21 +126,11 @@ public object MeowddingWaypointHandler {
     }
 
     @Subscription
-    private fun onRender(event: RenderWorldEvent.AfterEntities) {
+    private fun onRender(event: RenderWorldEvent.CollectSubmits) {
         val position = McPlayer.position ?: return
         _waypoints
             .filter { it.renderCondition(event) }
             .sortedByDescending { it.distanceToSqr(position) }
-            .forEach { it.render(event, false) }
+            .forEach { it.render(event) }
     }
-
-    @Subscription
-    private fun onRender(event: RenderWorldEvent.AfterTranslucent) {
-        val position = McPlayer.position ?: return
-        _waypoints
-            .filter { it.renderCondition(event) }
-            .sortedByDescending { it.distanceToSqr(position) }
-            .forEach { it.render(event, true) }
-    }
-
 }

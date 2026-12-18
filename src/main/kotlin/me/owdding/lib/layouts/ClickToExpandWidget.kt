@@ -1,3 +1,4 @@
+//~gui_extraction
 package me.owdding.lib.layouts
 
 import earth.terrarium.olympus.client.components.base.BaseParentWidget
@@ -44,7 +45,8 @@ public class ClickToExpandWidget(title: LayoutElement, body: LayoutElement, publ
         if ((title.isMouseOver(event.x, event.y) || (allowBodyClick && body.isMouseOver(event.x, event.y))) && event.isLeft) {
             expanded = !expanded
             title.isFocused = expanded
-            body.visible = expanded
+            //~ if >= 26.4 'visible' -> 'isVisible'
+            body.isVisible = expanded
             body.isFocused = expanded
             onClick()
             return true
@@ -53,14 +55,14 @@ public class ClickToExpandWidget(title: LayoutElement, body: LayoutElement, publ
         return super.mouseClicked(event, doubleClick)
     }
 
-    override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTicks: Float) {
+    override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor) {
         title.setPosition(this.x, this.y)
-        title.extractRenderState(graphics, mouseX, mouseY, partialTicks)
+        title.extractRenderState(graphics)
         if (expanded) {
             body.setPosition(this.x + bodyOffset, this.y + title.height)
-            body.extractRenderState(graphics, mouseX, mouseY, partialTicks)
+            body.extractRenderState(graphics)
         }
 
-        super.extractWidgetRenderState(graphics, mouseX, mouseY, partialTicks)
+        super.extractWidgetRenderState(graphics)
     }
 }

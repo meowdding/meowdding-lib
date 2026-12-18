@@ -1,7 +1,7 @@
 package me.owdding.lib.rendering.text
 
 //? if < 26.4 {
-import com.mojang.serialization.Codec
+/*import com.mojang.serialization.Codec
 import com.mojang.serialization.MapCodec
 import com.teamresourceful.resourcefulconfig.api.types.info.Translatable
 import me.owdding.lib.MeowddingLib
@@ -78,4 +78,4 @@ public enum class PrideShader(colors: List<Int>, private val shader: GradientTex
             event.register(ID, CODEC)
         }
     }
-}//?}
+}*///?}

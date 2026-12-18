@@ -1,7 +1,7 @@
 package me.owdding.lib.mixins;
 
 //? if <26.4 {
-import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+/*import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -174,4 +174,4 @@ public abstract class StyleMixin implements TextShaderHolder {
         }
         return original;
     }
-}//?}
+}*///?}

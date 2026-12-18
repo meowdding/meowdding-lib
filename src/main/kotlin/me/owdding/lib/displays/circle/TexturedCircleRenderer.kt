@@ -18,7 +18,7 @@ import com.mojang.blaze3d.vertex.BufferBuilder
 import com.mojang.blaze3d.vertex.ByteBufferBuilder
 
 //~ if >= 26.4 'public' -> 'internal'
-public class TexturedCircleRenderer : PictureInPictureRenderer<TexturedCircleState>() {
+internal class TexturedCircleRenderer : PictureInPictureRenderer<TexturedCircleState>() {
 
     override fun getRenderStateClass(): Class<TexturedCircleState> = TexturedCircleState::class.java
 
@@ -33,7 +33,7 @@ public class TexturedCircleRenderer : PictureInPictureRenderer<TexturedCircleSta
 
         val texture = TextureUtils.single(sprite.atlasLocation())
 
-        //? 26.2 {
+        //? if 26.2 {
         /*ByteBufferBuilder.exactlySized(DefaultVertexFormat.POSITION_TEX_COLOR.vertexSize * 4).use {
             val bufferBuilder = BufferBuilder(it, PrimitiveTopology.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR)
         *///? }
@@ -50,9 +50,9 @@ public class TexturedCircleRenderer : PictureInPictureRenderer<TexturedCircleSta
                 bufferBuilder.addVertex(scaledWidth, scaledHeight, 0f).setUv(1f, 1f).setColor(-1)
                 bufferBuilder.addVertex(scaledWidth, 0f, 0f).setUv(1f, -1f).setColor(-1)
 
-                //? if 26.3
+                //? if >= 26.3
             }
-            //? < 26.3
+            //? if < 26.3
             //PipelineSubmit.builder(TexturedCirclePipeline.PIPELINE, bufferBuilder.buildOrThrow())
 
             .textures(texture)
@@ -61,7 +61,7 @@ public class TexturedCircleRenderer : PictureInPictureRenderer<TexturedCircleSta
             //~ if >= 26.3 'draw(' -> 'submit(submitNodeCollector'
             .submit(submitNodeCollector)
 
-        //? = 26.2
+        //? if 26.2
         //}
     }
 
@@ -70,7 +70,7 @@ public class TexturedCircleRenderer : PictureInPictureRenderer<TexturedCircleSta
 }
 
 //~ if >= 26.4 'public' -> 'internal'
-public data class TexturedCircleState(
+internal data class TexturedCircleState(
     override val bounds: ScreenRectangle,
     override val scissorArea: ScreenRectangle?,
     override val pose: Matrix3x2f,
