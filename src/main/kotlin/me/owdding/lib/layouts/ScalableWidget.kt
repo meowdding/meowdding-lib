@@ -12,11 +12,12 @@ import net.minecraft.client.gui.navigation.ScreenDirection
 import net.minecraft.client.gui.navigation.ScreenRectangle
 import net.minecraft.client.input.*
 import tech.thatgravyboat.skyblockapi.utils.extentions.scaled
-import tech.thatgravyboat.skyblockapi.utils.extentions.withMousePos
 import java.util.Deque
 import java.util.LinkedList
 import kotlin.properties.Delegates.observable
 
+//? if >= 26.4
+import tech.thatgravyboat.skyblockapi.utils.extentions.withMousePos
 //? if < 26.4
 //import net.minecraft.client.gui.narration.NarratableEntry
 
@@ -88,7 +89,7 @@ public class ScalableWidget(public val original: AbstractWidget) : BaseParentWid
                 original.extractRenderState(graphics)
             }
             //?} else
-            //original.extractRenderState(graphics, (mouseX / scale).floor(), (mouseY / scale).floor(), partialTick)
+            //original.extractRenderState(graphics, (mouseX / scale).floor(), (mouseY / scale).floor(), partialTicks)
             currentScale.removeLast()
         }
 
