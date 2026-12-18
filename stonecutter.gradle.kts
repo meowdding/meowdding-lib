@@ -1,5 +1,3 @@
-import com.github.javaparser.printer.concretesyntaxmodel.CsmElement.string
-import com.sun.org.apache.xpath.internal.XPathAPI.eval
 import dev.kikugie.stonecutter.build.config.ReplacementContainer
 import org.gradle.api.publish.internal.component.DefaultAdhocSoftwareComponent
 import org.gradle.kotlin.dsl.support.serviceOf
