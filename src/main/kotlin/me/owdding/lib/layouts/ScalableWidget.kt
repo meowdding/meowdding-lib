@@ -1,3 +1,4 @@
+//~gui_extraction
 package me.owdding.lib.layouts
 
 import earth.terrarium.olympus.client.components.base.BaseParentWidget
@@ -6,7 +7,6 @@ import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.components.AbstractWidget
 import net.minecraft.client.gui.components.events.GuiEventListener
 import net.minecraft.client.gui.layouts.LayoutElement
-import net.minecraft.client.gui.narration.NarratableEntry
 import net.minecraft.client.gui.narration.NarrationElementOutput
 import net.minecraft.client.gui.navigation.ScreenDirection
 import net.minecraft.client.gui.navigation.ScreenRectangle
@@ -15,6 +15,9 @@ import tech.thatgravyboat.skyblockapi.utils.extentions.scaled
 import java.util.Deque
 import java.util.LinkedList
 import kotlin.properties.Delegates.observable
+
+//? if < 26.4
+//import net.minecraft.client.gui.narration.NarratableEntry
 
 public class ScalableWidget(public val original: AbstractWidget) : BaseParentWidget(original.width, original.height), Scalable {
 
@@ -64,7 +67,7 @@ public class ScalableWidget(public val original: AbstractWidget) : BaseParentWid
         height = (original.height * scale).floor()
     }
 
-    override fun extractWidgetRenderState(guiGraphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTick: Float) {
+    override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor) {
         this@ScalableWidget.updateWidthHeight()
 
         val currentTooltip = original.tooltip.get()
@@ -74,12 +77,13 @@ public class ScalableWidget(public val original: AbstractWidget) : BaseParentWid
 
         original.setTooltip(null)
 
-        guiGraphics.scaled(scale, scale) {
+        graphics.scaled(scale, scale) {
             original.x = (this@ScalableWidget.x / scale).floor()
             original.y = (this@ScalableWidget.y / scale).floor()
 
             currentScale.addLast(scale)
-            original.extractRenderState(guiGraphics, (mouseX / scale).floor(), (mouseY / scale).floor(), partialTick)
+            // TODO: needs an sbapi bump
+            //original.extractRenderState(graphics, (mouseX / scale).floor(), (mouseY / scale).floor(), partialTick)
             currentScale.removeLast()
         }
 
@@ -146,7 +150,8 @@ public class ScalableWidget(public val original: AbstractWidget) : BaseParentWid
         original.isFocused = focused
     }
 
-    override fun narrationPriority(): NarratableEntry.NarrationPriority? = original.narrationPriority()
+    //? if < 26.4
+    //override fun narrationPriority(): NarratableEntry.NarrationPriority? = original.narrationPriority()
 
     override fun updateWidgetNarration(narrationElementOutput: NarrationElementOutput) {
         original.updateNarration(narrationElementOutput)

@@ -1,9 +1,17 @@
+//~gui_extraction
 package me.owdding.lib.dev
 
 import com.teamresourceful.resourcefulconfig.client.components.ModSprites
 import earth.terrarium.olympus.client.components.Widgets
 import earth.terrarium.olympus.client.utils.ListenableState
 import earth.terrarium.olympus.client.utils.State
+import me.owdding.chroma.gradient.GradientFill
+import me.owdding.chroma.gradient.GradientFill.animatedGradient
+import me.owdding.chroma.gradient.PrideShader
+import me.owdding.chroma.gradient.TexturedGradient
+import me.owdding.chroma.gradient.textShader
+import me.owdding.chroma.gradient.util.GradientDirection
+import me.owdding.chroma.gradient.util.GradientShader
 import me.owdding.lib.MeowddingLib
 import me.owdding.lib.builder.DisplayFactory
 import me.owdding.lib.displays.Alignment
@@ -11,18 +19,12 @@ import me.owdding.lib.displays.Display
 import me.owdding.lib.displays.Displays
 import me.owdding.lib.displays.circle.roundedTextureDisplay
 import me.owdding.lib.displays.withOutline
-import me.owdding.lib.rendering.GuiRenderTypes
-import me.owdding.lib.rendering.text.PrideShader
 import me.owdding.lib.layouts.withPadding
-import me.owdding.lib.rendering.GuiRenderTypes.animatedGradient
-import me.owdding.lib.rendering.text.builtin.GradientTextShader
 import me.owdding.lib.rendering.text.serialization.TagComponentSerialization
-import me.owdding.lib.rendering.text.textShader
-import me.owdding.lib.utils.GradientDirection
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.screens.Screen
 import net.minecraft.client.player.RemotePlayer
-import net.minecraft.client.renderer.RenderPipelines
+import net.minecraft.client.renderer.pipeline.RenderPipelines
 import net.minecraft.network.chat.CommonComponents
 import tech.thatgravyboat.skyblockapi.helpers.McClient
 import tech.thatgravyboat.skyblockapi.helpers.McPlayer
@@ -34,7 +36,7 @@ import tech.thatgravyboat.skyblockapi.utils.text.TextStyle.italic
 import tech.thatgravyboat.skyblockapi.utils.text.TextStyle.strikethrough
 
 //~ if >= 26.4 'public' -> 'internal'
-public object DisplayTest : Screen(CommonComponents.EMPTY) {
+internal object DisplayTest : Screen(CommonComponents.EMPTY) {
 
     public val state: ListenableState<String> = ListenableState("")
     public val mappedState: State<Display> = state.map({ Displays.text(TagComponentSerialization.deserialize(it)) }, { "" })
@@ -47,13 +49,13 @@ public object DisplayTest : Screen(CommonComponents.EMPTY) {
         super.init()
     }
 
-    override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTicks: Float) {
-        super.extractRenderState(graphics, mouseX, mouseY, partialTicks)
+    override fun extractRenderState(graphics: GuiGraphicsExtractor) {
+        super.extractRenderState(graphics)
 
         entity.extract(graphics, 300, 100)
 
         GradientDirection.entries.map {
-            GradientTextShader(
+            GradientShader(
                 listOf(
                     0xFF55CDFC.toInt(),
                     0xFFF7A8B8.toInt(),
@@ -96,13 +98,13 @@ public object DisplayTest : Screen(CommonComponents.EMPTY) {
         graphics.animatedGradient(width / 2 + 30, 10, 20, 20, colors = PrideShader.TRANS)
 
         graphics.blitSprite(
-            GuiRenderTypes.guiTexturedGradient(colors = PrideShader.TRANS, grayscale = false),
+            TexturedGradient.guiTexturedGradient(colors = PrideShader.TRANS, grayscale = false),
             ModSprites.EYE_DROPPER,
             width / 2,
             10,
             16,
             16,
-            -1
+            -1,
         )
 
         DisplayFactory.vertical {

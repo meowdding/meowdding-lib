@@ -38,7 +38,7 @@ public object MlibCosmetics {
 
     @IncludedCodec(named = "cosmetic_scale")
     //~ if >= 26.4 'public' -> 'internal'
-    public val cosmeticScaleCodec: Codec<Float> = Codec.either(Codec.BOOL, Codec.FLOAT).xmap({ Either.unwrap(it.mapLeft { 0.5f }) }, Either<*, Double>::right)
+    internal val cosmeticScaleCodec: Codec<Float> = Codec.either(Codec.BOOL, Codec.FLOAT).xmap({ Either.unwrap(it.mapLeft { 0.5f }) }, Either<*, Double>::right)
 
     private val emptyCosmetic = MlibCosmeticData(null, null, null)
 

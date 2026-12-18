@@ -16,7 +16,8 @@ public open class TextOverlay(
     override val bounds: Pair<Int, Int> get() = text().width to 10
     override val enabled: Boolean get() = this.isEnabled()
 
-    override fun extract(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int) {
+    //~ if >= 26.4 ', mouseX: Int, mouseY: Int)' -> ')'
+    override fun extract(graphics: GuiGraphicsExtractor) {
         graphics.drawString(text(), 0, 1, shadow = true)
     }
 }

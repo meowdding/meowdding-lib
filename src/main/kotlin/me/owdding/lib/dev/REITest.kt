@@ -14,7 +14,7 @@ import tech.thatgravyboat.skyblockapi.utils.text.TextColor
 
 @Module
 //~ if >= 26.4 'public' -> 'internal'
-public object REITest {
+internal object REITest {
 
     private var hoveredToggle = false
 

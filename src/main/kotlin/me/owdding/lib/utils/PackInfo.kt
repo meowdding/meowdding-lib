@@ -24,11 +24,11 @@ import java.util.concurrent.CompletableFuture
 import kotlinx.coroutines.runBlocking
 
 //~ if >= 26.4 'public' -> 'internal'
-public const val API_URL: String = "https://skyblock-pack.meowdd.ing/v2"
+internal const val API_URL: String = "https://skyblock-pack.meowdd.ing/v2"
 
 @Module
 //~ if >= 26.4 'public' -> 'internal'
-public object SkyblockPackInfo : MeowddingLogger by MeowddingLib.featureLogger() {
+internal object SkyblockPackInfo : MeowddingLogger by MeowddingLib.featureLogger() {
     public val regex: Regex =
         Regex("(?i)^https://resourcepacks\\d*\\.hypixel\\.net/SkyBlock(?:ResourcePack)?/(?<uuid>[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/(?<num>\\d{2,}).zip$")
     private val codec = MeowddingLibCodecs.getCodec<PackInfo>()
@@ -77,7 +77,7 @@ public object SkyblockPackInfo : MeowddingLogger by MeowddingLib.featureLogger()
 
 @GenerateCodec
 //~ if >= 26.4 'public' -> 'internal'
-public data class PackInfo(
+internal data class PackInfo(
     @FieldName("uuid") val packId: String,
     val alpha: Boolean,
 )

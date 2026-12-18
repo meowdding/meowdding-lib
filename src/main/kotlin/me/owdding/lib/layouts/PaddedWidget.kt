@@ -1,3 +1,4 @@
+//~gui_extraction
 package me.owdding.lib.layouts
 
 import earth.terrarium.olympus.client.components.base.BaseParentWidget
@@ -26,11 +27,11 @@ public class PaddedWidget(
     override fun getWidth(): Int = widget.width + paddingLeft + paddingRight
     override fun getHeight(): Int = widget.height + paddingTop + paddingBottom
 
-    override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTicks: Float) {
+    override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor) {
         widget.setPosition(this.x + paddingLeft, this.y + paddingTop)
         actualWidget.visitWidgets {
-            it.extractRenderState(graphics, mouseX, mouseY, partialTicks)
+            it.extractRenderState(graphics)
         }
-        super.extractWidgetRenderState(graphics, mouseX, mouseY, partialTicks)
+        super.extractWidgetRenderState(graphics)
     }
 }

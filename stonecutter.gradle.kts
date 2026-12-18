@@ -1,3 +1,5 @@
+import com.github.javaparser.printer.concretesyntaxmodel.CsmElement.string
+import com.sun.org.apache.xpath.internal.XPathAPI.eval
 import dev.kikugie.stonecutter.build.config.ReplacementContainer
 import org.gradle.api.publish.internal.component.DefaultAdhocSoftwareComponent
 import org.gradle.kotlin.dsl.support.serviceOf
@@ -10,7 +12,7 @@ plugins {
     `maven-publish`
 }
 
-stonecutter active "26.3"
+stonecutter active "26.4"
 
 fun Project.isDummy(): Boolean = buildscript.sourceFile?.name == "dummy.gradle.kts"
 
@@ -94,12 +96,17 @@ stonecutter parameters {
     ) = PackageMover(from, to).callback()
 
     val minecraft = "net.minecraft"
+    val blaze3d = "com.mojang.blaze3d"
+    val renderpearl = "com.mojang.renderpearl.api"
+
 
     replacements {
-        string(current.parsed > "26.2") {
-            val blaze3d = "com.mojang.blaze3d"
-            val renderpearl = "com.mojang.renderpearl.api"
+        string(current.version == "26.3") {
+            move("$blaze3d.pipeline.RenderPipeline", "$renderpearl.pipeline.RenderPipeline")
+            move("$blaze3d.vertex.VertexFormat", "$renderpearl.vertex.VertexFormat")
+        }
 
+        string(current.parsed > "26.2") {
             rename("EnderMan", "Enderman", "$minecraft.world.entity.monster")
             rename("DynamicUniformStorage", "DynamicGpuDataStorage", "$minecraft.client.renderer")
             move("me.owdding.lib.platform.screens.*", "net.minecraft.client.input.*")
@@ -115,11 +122,9 @@ stonecutter parameters {
                     "pipeline.BlendFunction",
                     "pipeline.ColorTargetState",
                     "pipeline.DepthStencilState",
-                    "pipeline.RenderPipeline",
                     "textures.FilterMode",
                     "textures.GpuTexture",
                     "textures.GpuTextureView",
-                    "vertex.VertexFormat",
                 )
                 move(
                     "systems.RenderPass" to "commands.RenderPass",
@@ -132,6 +137,32 @@ stonecutter parameters {
             }
 
             rename("PipelineRenderer", "PipelineSubmit", "earth.terrarium.olympus.client.pipelines.renderer")
+        }
+
+        string(current.parsed >= "26.4", "gui_extraction") {
+            listOf("graphics", "guiGraphics").forEach { graphics ->
+                listOf("extractRenderState", "extractBackground", "extractWidgetRenderState", "extractContents").forEach { method ->
+                    replace(
+                        "override fun $method($graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTicks: Float)",
+                        "override fun $method($graphics: GuiGraphicsExtractor)",
+                    )
+                    replace("$method($graphics, mouseX, mouseY, partialTicks)", "$method($graphics)")
+                }
+                replace("this, $graphics, mouseX, mouseY", "this, $graphics, $graphics.mouseX(), $graphics.mouseY()")
+                replace("{ $graphics, a ->", "{ $graphics ->")
+                replace("extractDeferredElements(mouseX, mouseY, partialTicks)", "extractDeferredElements()")
+                replace(
+                    "GuiGraphicsExtractor $graphics, int mouseX, int mouseY, float partialTicks, CallbackInfo",
+                    "GuiGraphicsExtractor $graphics, CallbackInfo",
+                )
+                replace("GuiGraphicsExtractor $graphics, Slot slot, int x, int y, CallbackInfo", "GuiGraphicsExtractor $graphics, Slot slot, CallbackInfo")
+            }
+        }
+
+        string(current.parsed >= "26.4") {
+            replace("net.minecraft.commands.SharedSuggestionProvider", "net.minecraft.commands.suggestions.SuggestionContext")
+            replace("SharedSuggestionProvider", "SuggestionContext")
+            move("$minecraft.client.renderer.RenderPipelines", "$minecraft.client.renderer.pipeline.RenderPipelines")
         }
     }
 }

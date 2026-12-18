@@ -1,3 +1,4 @@
+//~gui_extraction
 package me.owdding.lib.displays
 
 import earth.terrarium.olympus.client.components.base.BaseWidget
@@ -17,9 +18,10 @@ public class DisplayWidget(private val display: Display): BaseWidget() {
         height = display.getHeight()
     }
 
-    override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, partialTicks: Float) {
+    override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor) {
         display.extract(graphics, x, y)
-        renderer.render(graphics, WidgetRendererContext<DisplayWidget?>(this, mouseX, mouseY), partialTicks)
+        //~ if >= 26.4 'mouseX' -> 'graphics.mouseX()', 'mouseY' -> 'graphics.mouseY()', 'partialTicks' -> 'graphics.partialTicks()'
+        renderer.render(graphics, WidgetRendererContext<DisplayWidget?>(this, graphics.mouseX(), graphics.mouseY()), graphics.partialTicks())
     }
 
     public fun withRenderer(renderer: WidgetRenderer<DisplayWidget?>): DisplayWidget {

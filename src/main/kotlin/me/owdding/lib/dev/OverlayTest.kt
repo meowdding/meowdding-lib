@@ -8,7 +8,7 @@ import tech.thatgravyboat.skyblockapi.utils.text.Text
 
 @Module
 //~ if >= 26.4 'public' -> 'internal'
-public object OverlayTest {
+internal object OverlayTest {
 
     init {
         registerTestOverlay()

@@ -16,15 +16,15 @@ public class VersionInterval(public val predicates: List<VersionPredicate>) {
 
 public object VersionIntervalParser {
     //~ if >= 26.4 'public' -> 'private' {
-    public const val INCLUSIVE_BEGIN: Char = '['
-    public const val INCLUSIVE_END: Char = ']'
-    public const val EXCLUSIVE_BEGIN: Char = '('
-    public const val EXCLUSIVE_END: Char = ')'
-    public const val DELIMITER: Char = ';'
+    private const val INCLUSIVE_BEGIN: Char = '['
+    private const val INCLUSIVE_END: Char = ']'
+    private const val EXCLUSIVE_BEGIN: Char = '('
+    private const val EXCLUSIVE_END: Char = ')'
+    private const val DELIMITER: Char = ';'
     //~}
 
     //? if < 26.4 {
-    @get:JvmName("getFirst")
+    /*@get:JvmName("getFirst")
     @set:JvmName("setFirst")
     @Deprecated("unused")
     public var unusedFirst: VersionPredicate? = null
@@ -32,7 +32,7 @@ public object VersionIntervalParser {
     @get:JvmName("getSecond")
     @set:JvmName("setSecond")
     @Deprecated("unused")
-    public var unusedSecond: VersionPredicate? = null//?}
+    public var unusedSecond: VersionPredicate? = null*///?}
 
     public fun parse(string: String): VersionInterval {
         var first: VersionPredicate? = null

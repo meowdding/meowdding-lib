@@ -43,7 +43,7 @@ public object CosmeticManager {
 
     @JvmStatic
     //~ if >= 26.4 'public' -> 'internal'
-    public val imageProvider: ImageProvider<URI> get() = CosmeticImageProvider
+    internal val imageProvider: ImageProvider<URI> get() = CosmeticImageProvider
 
     private var client: HttpClient = HttpClient.newBuilder()
         .connectTimeout(10.seconds.toJavaDuration())
@@ -100,7 +100,7 @@ public object CosmeticManager {
 
     @IncludedCodec(named = "cosmetic_url_type")
     //~ if >= 26.4 'public' -> 'internal'
-    public val COSMETIC_URL: Codec<URI> = Codec.STRING.flatXmap(
+    internal val COSMETIC_URL: Codec<URI> = Codec.STRING.flatXmap(
         { string ->
             runCatching {
                 URI.create(string).takeUnless { it.host != "files.meowdd.ing" }
