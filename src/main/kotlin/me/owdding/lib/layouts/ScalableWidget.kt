@@ -12,6 +12,7 @@ import net.minecraft.client.gui.navigation.ScreenDirection
 import net.minecraft.client.gui.navigation.ScreenRectangle
 import net.minecraft.client.input.*
 import tech.thatgravyboat.skyblockapi.utils.extentions.scaled
+import tech.thatgravyboat.skyblockapi.utils.extentions.withMousePos
 import java.util.Deque
 import java.util.LinkedList
 import kotlin.properties.Delegates.observable
@@ -82,7 +83,11 @@ public class ScalableWidget(public val original: AbstractWidget) : BaseParentWid
             original.y = (this@ScalableWidget.y / scale).floor()
 
             currentScale.addLast(scale)
-            // TODO: needs an sbapi bump
+            //? if >= 26.4 {
+            graphics.withMousePos((graphics.mouseX() / scale).floor(), (graphics.mouseY() / scale).floor()) {
+                original.extractRenderState(graphics)
+            }
+            //?} else
             //original.extractRenderState(graphics, (mouseX / scale).floor(), (mouseY / scale).floor(), partialTick)
             currentScale.removeLast()
         }
