@@ -79,7 +79,7 @@ public object RenderTypes {
             .withPrimitiveTopology(PrimitiveTopology.QUADS)
             .withVertexBinding(0, DefaultVertexFormat.POSITION_COLOR)
             .withDepthStencilState(DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false, -1f, -10f))
-    ).withoutDepthTest().build())
+    ).build())
     *///? }
 
     public val BLOCK_FILL_QUAD: RenderType = RenderType.create(
@@ -116,7 +116,7 @@ public object RenderTypes {
         OitPipelineSet.builder(
             "meowddinglib/pipeline/debug_filled_box_quad",
             RenderPipeline.builder(RenderPipelines.OIT_DEBUG_FILLED_SNIPPET),
-        ).withoutDepthTest().build(),
+        ).build(),
     )*///? }
 
     public val DEBUG_FILLED_BOX: RenderType = RenderType.create(
