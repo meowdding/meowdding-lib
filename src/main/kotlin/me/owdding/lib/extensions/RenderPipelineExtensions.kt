@@ -2,6 +2,7 @@ package me.owdding.lib.extensions
 
 import com.mojang.blaze3d.pipeline.RenderPipeline
 import me.owdding.lib.accessor.RenderPipelineBuilderAccessor
+import net.minecraft.resources.Identifier
 import org.joml.Vector2f
 import org.joml.Vector3f
 import org.joml.Vector4f
@@ -44,4 +45,8 @@ public fun RenderPipeline.Builder.withShaderDefine(name: String, array: Array<Ve
     val accessor = this as RenderPipelineBuilderAccessor
     accessor.`meowddinglib$define`(name, "vec4[](${array.joinToString(", ") { (x, y, z, w) -> "vec4($x, $y, $z, $w)" }})")
     return this
+}
+
+public fun RenderPipeline.Builder.withOverrideLocation(location: Identifier): RenderPipeline.Builder = apply {
+    (this as RenderPipelineBuilderAccessor).`meowddinglib$overrideLocation`(location)
 }
