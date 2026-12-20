@@ -994,6 +994,7 @@ public final class me/owdding/lib/extensions/NumberExtensionsKt {
 }
 
 public final class me/owdding/lib/extensions/RenderPipelineExtensionsKt {
+	public static final fun withOverrideLocation (Lcom/mojang/blaze3d/pipeline/RenderPipeline$Builder;Lnet/minecraft/resources/Identifier;)Lcom/mojang/blaze3d/pipeline/RenderPipeline$Builder;
 	public static final fun withShaderDefine (Lcom/mojang/blaze3d/pipeline/RenderPipeline$Builder;Ljava/lang/String;Lorg/joml/Vector2f;)Lcom/mojang/blaze3d/pipeline/RenderPipeline$Builder;
 	public static final fun withShaderDefine (Lcom/mojang/blaze3d/pipeline/RenderPipeline$Builder;Ljava/lang/String;[F)Lcom/mojang/blaze3d/pipeline/RenderPipeline$Builder;
 	public static final fun withShaderDefine (Lcom/mojang/blaze3d/pipeline/RenderPipeline$Builder;Ljava/lang/String;[I)Lcom/mojang/blaze3d/pipeline/RenderPipeline$Builder;
