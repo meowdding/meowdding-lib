@@ -109,6 +109,7 @@ public object RenderTypes {
         .withCull(false)
         //? }
 
+        .withPrimitiveTopology(PrimitiveTopology.QUADS)
         .withLocation("pipeline/debug_filled_box")
 
     //? if 26.3 {
