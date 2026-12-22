@@ -12,7 +12,7 @@ import tech.thatgravyboat.skyblockapi.helpers.McPlayer
 import tech.thatgravyboat.skyblockapi.utils.json.Json.toDataOrThrow
 import java.util.UUID
 
-//? < 26.3
+//? if < 26.3
 //import tech.thatgravyboat.skyblockapi.utils.text.Text
 
 // UUIDs of all maintainers
@@ -26,11 +26,11 @@ private val DEVS = setOf(
     "16102479-7162-4ea9-9975-a5059c6a2be3", // Marie
 )
 
-//? < 26.3
+//? if < 26.3
 //public fun Player.isMeowddingDev(): Boolean = this.stringUUID in DEVS
 public fun Player.isMeowddingMaintainer(): Boolean = this.stringUUID in DEVS
 
-//? < 26.3
+//? if < 26.3
 //public fun UUID.isMeowddingDev(): Boolean = this.toString() in DEVS
 public fun UUID.isMeowddingMaintainer(): Boolean = this.toString() in DEVS
 
@@ -60,7 +60,7 @@ public fun FabricClientCommandSource.toCommandSourceStack(): CommandSourceStack 
         this@toCommandSourceStack.rotation,
         null,
         PermissionSet.ALL_PERMISSIONS,
-        //? < 26.3 {
+        //? if < 26.3 {
         /*"FakeServerCommandSource",
         Text.of("FakeServerCommandSource"),
         *///? }

@@ -96,7 +96,7 @@ internal fun keyMapping(translationKey: String, keyCode: Int, category: Identifi
     return KeyMapping(translationKey, keyCode, category)
 }
 
-//? < 26.3 {
+//? if < 26.3 {
 /*public fun KeyMapping.matches(event: MeowddingKeyEvent): Boolean {
     return this.matches(event.into())
 }
