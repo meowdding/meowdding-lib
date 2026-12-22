@@ -18,8 +18,9 @@ import net.minecraft.client.renderer.rendertype.RenderType
 
 public object RenderTypes {
 
-    //~ if >= 26.4 'DEBUG_FILLED_SNIPPET' -> 'GLOBALS_SNIPPET'
-    private val blockFillTriangleThroughWalls = RenderPipeline.builder(RenderPipelines.GLOBALS_SNIPPET)
+    //~ if >= 26.4 'DEBUG_FILLED_SNIPPET' -> 'GLOBALS_SNIPPET', '=' -> 'get() ='
+    private val blockFillTriangleThroughWalls
+        get() = RenderPipeline.builder(RenderPipelines.GLOBALS_SNIPPET)
         //? if >= 26.4 {
         .withBindGroupLayout(BindGroupLayouts.PROJECTION)
         .withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS)
@@ -59,8 +60,9 @@ public object RenderTypes {
             .setLayeringTransform(LayeringTransform.VIEW_OFFSET_Z_LAYERING).createRenderSetup(),
     )
 
-    //~ if >= 26.4 'DEBUG_FILLED_SNIPPET' -> 'GLOBALS_SNIPPET'
-    private val blockFillQuad = RenderPipeline.builder(RenderPipelines.GLOBALS_SNIPPET)
+    //~ if >= 26.4 'DEBUG_FILLED_SNIPPET' -> 'GLOBALS_SNIPPET', '=' -> 'get() ='
+    private val blockFillQuad
+        get() = RenderPipeline.builder(RenderPipelines.GLOBALS_SNIPPET)
         //? if >= 26.4 {
         .withBindGroupLayout(BindGroupLayouts.PROJECTION)
         .withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS)
@@ -99,8 +101,9 @@ public object RenderTypes {
             .setLayeringTransform(LayeringTransform.VIEW_OFFSET_Z_LAYERING).createRenderSetup(),
     )
 
-    //~ if >= 26.4 'DEBUG_FILLED_SNIPPET' -> 'GLOBALS_SNIPPET'
-    private val debugFilledBox = RenderPipeline.builder(RenderPipelines.GLOBALS_SNIPPET)
+    //~ if >= 26.4 'DEBUG_FILLED_SNIPPET' -> 'GLOBALS_SNIPPET', '=' -> 'get() ='
+    private val debugFilledBox
+        get() = RenderPipeline.builder(RenderPipelines.GLOBALS_SNIPPET)
         //? if >= 26.4 {
         .withBindGroupLayout(BindGroupLayouts.PROJECTION)
         .withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS)
