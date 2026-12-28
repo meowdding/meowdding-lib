@@ -104,12 +104,14 @@ internal object EnchantmentGuideParser {
                 name,
                 minLevel,
                 maxLevelOverwrites[name] ?: maxLevel,
+                //? if < 27.1
                itemMaxLevelOverwrites[name] ?: emptyMap(),
                 event.item.getRawLore().contains("You can only have 1 Ultimate"),
                 sources,
                 map.getOrDefault("Conflicts:", emptyList()).removeListElements(),
                 map.getOrDefault("Applied To:", emptyList()).removeListElements(),
                 map.getOrDefault("Requirements:", emptyList()).removeListElements().map(::PassthroughRequirement),
+                itemMaxLevelOverwrites[name]?.map { (key, value) -> EnchantmentRepoData.OverrideInstance.Specific(key, value) } ?: emptyList()
             ),
         )
     }

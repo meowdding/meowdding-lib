@@ -33,15 +33,15 @@ public object EnchantmentRepoData {
         val name: String,
         @FieldName("min_level") @OptionalInt(1) val minLevel: Int = 1,
         @FieldName("max_level") val maxLevel: Int,
-        //? if < 26.4 {
-        /*@get:JvmName("getPerItemOverrides")
+        //? if < 27.1 {
+        @get:JvmName("getPerItemOverrides")
         @set:JvmSynthetic
         @set:ApiStatus.Internal
         @FieldName("DO_NOT_DESERIALIZE")
         @CustomGetterMethod
         @Deprecated("Use overrides and #getMaxLevel instead")
         var _oldItemOverrides: Map<SkyBlockId, Int> = emptyMap(),
-        *///? }
+        //? }
         @FieldName("is_ultimate") @OptionalBoolean(false) val isUltimate: Boolean = false,
         val sources: List<EnchantmentSource> = emptyList(),
         @OptionalIfEmpty val conflicts: List<String> = emptyList(),
@@ -58,12 +58,12 @@ public object EnchantmentRepoData {
             overrides.filterIsInstance<OverrideInstance.Specific>().forEach {
                 levelCache[it.id] = it.level
             }
-            //? if < 26.4
-            //_oldItemOverrides = levelCache
+            //? if < 27.1
+            _oldItemOverrides = levelCache
         }
 
-        //? if < 26.4
-        //internal fun serialize_oldItemOverrides(): Optional<Map<SkyBlockId, Int>> = Optional.empty()
+        //? if < 27.1
+        internal fun serialize_oldItemOverrides(): Optional<Map<SkyBlockId, Int>> = Optional.empty()
 
         public fun getMaxLevel(id: ItemStack): Int = levelCache.getOrPut(id.getSkyBlockId() ?: return maxLevel) {
             val itemCategory = id[DataTypes.CATEGORY]
