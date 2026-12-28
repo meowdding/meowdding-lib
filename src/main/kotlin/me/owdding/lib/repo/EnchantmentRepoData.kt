@@ -18,7 +18,7 @@ import tech.thatgravyboat.repolib.api.RepoAPI
 import tech.thatgravyboat.skyblockapi.api.data.SkyBlockCategory
 import tech.thatgravyboat.skyblockapi.api.datatype.DataTypes
 import tech.thatgravyboat.skyblockapi.api.remote.api.SkyBlockId
-import tech.thatgravyboat.skyblockapi.helpers.McLevel
+import tech.thatgravyboat.skyblockapi.api.remote.api.SkyBlockId.Companion.getSkyBlockId
 import tech.thatgravyboat.skyblockapi.utils.extentions.get
 import java.util.Optional
 
@@ -34,11 +34,10 @@ public object EnchantmentRepoData {
         @FieldName("min_level") @OptionalInt(1) val minLevel: Int = 1,
         @FieldName("max_level") val maxLevel: Int,
         //? < 26.4 {
-        @get:JvmName("itemOverrides")
+        @get:JvmName("getPerItemOverrides")
         @set:JvmSynthetic
         @set:ApiStatus.Internal
         @FieldName("DO_NOT_DESERIALIZE")
-        @OptionalIfEmpty
         @CustomGetterMethod
         @Deprecated("Use overrides and #getMaxLevel instead")
         var _oldItemOverrides: Map<SkyBlockId, Int> = emptyMap(),
@@ -49,38 +48,27 @@ public object EnchantmentRepoData {
         @OptionalIfEmpty @FieldName("applicable_to") val applicableTo: List<String> = emptyList(),
         @NamedCodec("repo:enchantment:requirements") val requirements: List<Requirement> = emptyList(),
         @NamedCodec("enchantment_override_list")
+        @IntroducedAt("4.3.10")
         @FieldName("per_item_overrides") val overrides: List<OverrideInstance> = emptyList(),
     ) {
         private val levelCache = mutableMapOf<SkyBlockId, Int>()
-        //? < 26.4 {
+
+
         init {
             overrides.filterIsInstance<OverrideInstance.Specific>().forEach {
                 levelCache[it.id] = it.level
             }
-            _oldItemOverrides = object : Map<SkyBlockId, Int> by levelCache {
-                override fun get(key: SkyBlockId): Int? = levelCache.getOrElse(key) {
-                    if (McLevel.hasLevel) {
-                        val itemCategory = key.toItem().get(DataTypes.CATEGORY)
-                        val override = overrides.filterIsInstance<OverrideInstance.Tag>().find { it.category == itemCategory } ?: return null
-                        override.level
-                    } else {
-                        return null
-                    }
-                }
-            }
+            //? if < 26.4
+            _oldItemOverrides = levelCache
         }
 
+        //? if < 26.4
         internal fun serialize_oldItemOverrides(): Optional<Map<SkyBlockId, Int>> = Optional.empty()
-        //? }
 
-        public fun getMaxLevel(id: SkyBlockId) : Int = levelCache.getOrPut(id) {
-            if (McLevel.hasLevel) {
-                val itemCategory = id.toItem().get(DataTypes.CATEGORY)
-                val override = overrides.filterIsInstance<OverrideInstance.Tag>().find { it.category == itemCategory } ?: return@getOrPut maxLevel
-                override.level
-            } else {
-                return maxLevel
-            }
+        public fun getMaxLevel(id: ItemStack): Int = levelCache.getOrPut(id.getSkyBlockId() ?: return maxLevel) {
+            val itemCategory = id[DataTypes.CATEGORY]
+            val override = overrides.filterIsInstance<OverrideInstance.Tag>().find { it.category == itemCategory } ?: return@getOrPut maxLevel
+            override.level
         }
 
         val enchant: EnchantsAPI.Enchant?
