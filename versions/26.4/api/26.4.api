@@ -263,6 +263,36 @@ public final class me/owdding/lib/compat/IconographicCompat : me/owdding/lib/uti
 	public final fun withItem (Lnet/minecraft/world/item/ItemStack;Lkotlin/jvm/functions/Function0;)V
 }
 
+public abstract interface class me/owdding/lib/compat/IrisCompatability {
+	public static final field Companion Lme/owdding/lib/compat/IrisCompatability$Companion;
+	public fun registerPipeline (Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lme/owdding/lib/compat/IrisShaderType;)V
+	public fun registerRenderType (Lnet/minecraft/client/renderer/rendertype/RenderType;Lme/owdding/lib/compat/IrisShaderType;)V
+}
+
+public final class me/owdding/lib/compat/IrisCompatability$Companion : me/owdding/lib/compat/IrisCompatability {
+	public fun registerPipeline (Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lme/owdding/lib/compat/IrisShaderType;)V
+	public fun registerRenderType (Lnet/minecraft/client/renderer/rendertype/RenderType;Lme/owdding/lib/compat/IrisShaderType;)V
+}
+
+public final class me/owdding/lib/compat/IrisCompatability$DefaultImpls {
+	public static fun registerPipeline (Lme/owdding/lib/compat/IrisCompatability;Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lme/owdding/lib/compat/IrisShaderType;)V
+	public static fun registerRenderType (Lme/owdding/lib/compat/IrisCompatability;Lnet/minecraft/client/renderer/rendertype/RenderType;Lme/owdding/lib/compat/IrisShaderType;)V
+}
+
+public final class me/owdding/lib/compat/IrisShaderType : java/lang/Enum {
+	public static final field ARMOR_GLINT Lme/owdding/lib/compat/IrisShaderType;
+	public static final field BASIC Lme/owdding/lib/compat/IrisShaderType;
+	public static final field BEACON_BEAM Lme/owdding/lib/compat/IrisShaderType;
+	public static final field BLOCK Lme/owdding/lib/compat/IrisShaderType;
+	public static final field BLOCK_TRANSLUCENT Lme/owdding/lib/compat/IrisShaderType;
+	public static final field LINES Lme/owdding/lib/compat/IrisShaderType;
+	public static final field TEXTURED Lme/owdding/lib/compat/IrisShaderType;
+	public static final field TRANSLUCENT Lme/owdding/lib/compat/IrisShaderType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lme/owdding/lib/compat/IrisShaderType;
+	public static fun values ()[Lme/owdding/lib/compat/IrisShaderType;
+}
+
 public final class me/owdding/lib/compat/REIRuntimeCompatability {
 	public static final field INSTANCE Lme/owdding/lib/compat/REIRuntimeCompatability;
 	public final fun getCurrentSearchBar ()Ljava/lang/String;
