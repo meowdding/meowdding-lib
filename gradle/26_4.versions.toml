@@ -27,6 +27,6 @@ resourceful-config-kotlin = { module = "com.teamresourceful.resourcefulconfigkt:
 
 rei = { module = "me.shedaniel:RoughlyEnoughItems-api", version.ref = "rei" }
 
-iris = { module = "maven.modrinth:iris", version = "1.9.1+1.21.7-fabric" }
+iris = { module = "maven.modrinth:iris", version = "1.12.5+26.4.1-fabric" }
 olympus = { module = "earth.terrarium.olympus:olympus-fabric-26.4", version.ref = "olympus" }
 placeholders = { module = "eu.pb4:placeholder-api", version.ref = "placeholders" }

@@ -17,3 +17,5 @@ accessible field net/minecraft/client/gui/components/AbstractWidget tooltip Lnet
 accessible field net/minecraft/client/gui/components/WidgetTooltipHolder delay Ljava/time/Duration;
 
 transitive-inject-interface net/minecraft/network/chat/Style me/owdding/lib/helper/TextShaderHolder
+
+accessible field net/minecraft/client/renderer/rendertype/RenderType nonOitPipeline Lcom/mojang/blaze3d/pipeline/RenderPipeline;

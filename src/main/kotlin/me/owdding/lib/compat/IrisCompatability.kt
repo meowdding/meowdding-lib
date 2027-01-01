@@ -1,5 +1,4 @@
-//? if < 26.3 {
-/*package me.owdding.lib.compat
+package me.owdding.lib.compat
 
 import com.mojang.blaze3d.pipeline.RenderPipeline
 import me.owdding.ktmodules.Module
@@ -13,7 +12,10 @@ public interface IrisCompatability {
     public fun registerPipeline(renderPipeline: RenderPipeline, shaderType: IrisShaderType) {}
 
     public fun registerRenderType(renderPipeline: RenderType, shaderType: IrisShaderType) {
-        registerPipeline(renderPipeline.pipeline(), shaderType)
+        //? if >= 26.4 {
+        registerPipeline(renderPipeline.nonOitPipeline, shaderType)
+        //?} else
+        //registerPipeline(renderPipeline.pipeline(), shaderType)
     }
 
     @Module
@@ -58,5 +60,3 @@ internal object IrisCompatImpl : IrisCompatability {
         instance.assignPipeline(renderPipeline, type)
     }
 }
-
-*///? }
