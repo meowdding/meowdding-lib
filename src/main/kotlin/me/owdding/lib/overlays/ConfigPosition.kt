@@ -14,7 +14,7 @@ public class ConfigPosition(x: Int, y: Int, scale: Float = 1f, alignment: Overla
     override var alignment: OverlayAlignment by enum("alignment", alignment)
 
     override fun resetPosition() {
-        val (x, y) = initialPosition
+        val [x, y] = initialPosition
         this.x = x
         this.y = y
     }

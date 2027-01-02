@@ -31,7 +31,7 @@ public object MemoizeUtil {
             private val cache = ConcurrentHashMap<Pair<Any?, Any?>, Holder<Result>>()
 
             override fun invoke(p1: First, p2: Second): Result {
-                return this.cache.computeIfAbsent(Pair(p1.key, p2.key)) { (_, _) ->
+                return this.cache.computeIfAbsent(Pair(p1.key, p2.key)) { [_, _] ->
                     Holder(function.invoke(p1, p2))
                 }.value
             }

@@ -17,11 +17,11 @@ private val knownPaths = mapOf(
     "com.google.gson" to "gson",
     "net.fabricmc" to "fabric",
     "net.minecraft" to "mc",
-).mapKeys { (k) -> Regex("(?:knot//)?$k") }
+).mapKeys { (key) -> Regex("(?:knot//)?$key") }
 
 private fun String.applyAllReplacements(): String {
     var result = this
-    knownPaths.forEach { (path, replacement) ->
+    knownPaths.forEach { [path, replacement] ->
         result = result.replace(path, replacement.uppercase())
     }
     return result

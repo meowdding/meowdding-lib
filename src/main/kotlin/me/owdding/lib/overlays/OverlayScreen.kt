@@ -47,9 +47,9 @@ public class OverlayScreen(private val overlay: Overlay, private val parent: Scr
 
     override fun extractRenderState(graphics: GuiGraphicsExtractor) {
         super.extractRenderState(graphics)
-        val (_, y) = overlay.position
+        val (y) = overlay.position
         val x = overlay.alignedX.toInt()
-        val (width, height) = overlay.bounds * overlay.position.scale
+        val [width, height] = overlay.bounds * overlay.position.scale
 
         //~ if >= 26.4 'mouseX' -> 'graphics.mouseX()', 'mouseY' -> 'graphics.mouseY()'
         val hovered = graphics.mouseX() - x in 0..width && graphics.mouseY() - y in 0..height
@@ -122,9 +122,9 @@ public class OverlayScreen(private val overlay: Overlay, private val parent: Scr
         val mouseX = mouseEvent.x
         val mouseY = mouseEvent.y
         val button = mouseEvent.buttonInfo.button
-        val (_, y) = overlay.position
+        val (y) = overlay.position
         val x = overlay.alignedX.toInt()
-        val (width, height) = overlay.bounds * overlay.position.scale
+        val [width, height] = overlay.bounds * overlay.position.scale
 
         if ((mouseX - x).toInt() in 0..width && (mouseY - y).toInt() in 0..height) {
             when (button) {
@@ -189,9 +189,9 @@ public class OverlayScreen(private val overlay: Overlay, private val parent: Scr
     public fun save(): Boolean = FinishOverlayEditingEvent(overlay.modId).post(SkyBlockAPI.eventBus)
 
     public fun isMouseOverOverlay(mouseX: Double, mouseY: Double): Boolean {
-        val (_, y) = overlay.position
+        val (y) = overlay.position
         val x = overlay.alignedX.toInt()
-        val (width, height) = overlay.bounds * overlay.position.scale
+        val [width, height] = overlay.bounds * overlay.position.scale
         return ((mouseX - x).toInt() in 0..width && (mouseY - y).toInt() in 0..height)
     }
 }

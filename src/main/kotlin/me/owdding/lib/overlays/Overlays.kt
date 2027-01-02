@@ -49,10 +49,10 @@ public object Overlays {
 
         val graphics = event.graphics
         val screen = McScreen.self
-        val (mouseX, mouseY) = McClient.mouse
+        val [mouseX, mouseY] = McClient.mouse
         overlays.forEach {
             if (!it.enabled) return@forEach
-            val (_, y) = it.position
+            val (y) = it.position
             graphics.pushPop {
                 graphics.translate(it.alignedX, y.toFloat())
                 graphics.scale(it.position.scale, it.position.scale)

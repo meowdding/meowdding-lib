@@ -33,7 +33,7 @@ public object RemoteConfig {
                 val data = Http.getResult<JsonObject>(url).getOrThrow()
                 val patches = data.asMap { string, element -> VersionIntervalParser.parse(string) to element as? JsonObject }
 
-                for ((version, data) in patches) {
+                for ([version, data] in patches) {
                     if (data == null) continue
                     if (!version.test(mod.metadata.version)) continue
 
@@ -95,7 +95,7 @@ internal class HiddenElementRenderer(element: ResourcefulConfigElement) : Resour
 
 private fun lockConfig(config: ResourcefulConfig, data: JsonObject) {
     lockElements(config.elements(), data)
-    for ((id, config) in config.categories()) {
+    for ([id, config] in config.categories()) {
         (data.get(id) as? JsonObject)?.let { data ->
             lockConfig(config, data)
         }

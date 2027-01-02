@@ -98,7 +98,7 @@ public object AccessoryRepoData {
         families = MeowddingLib.loadRepo<List<AccessoryFamily>>("accessories/families")
             ?.associateBy { it.family }
             .orEmpty()
-            .onEach { (_, family) ->
+            .onEach { [_, family] ->
                 // Initialize the tier of the tiers
                 family.forEachIndexed { index, tier ->
                     tier.tier = index

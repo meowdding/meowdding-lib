@@ -99,12 +99,12 @@ internal class MeowddingModsScreen : Screen(Text.of("Meowdding Mods")) {
         background,
         LayoutFactory.vertical {
             fun updateList(input: String = "") = LayoutFactory.vertical(5, 0.5f) {
-                val features = MeowddingFeatures.features.filter { (mod, features) ->
+                val features = MeowddingFeatures.features.filter { [mod, features] ->
                     input.isBlank() || mod.name.contains(input, ignoreCase = true) || features.any { it.contains(input, ignoreCase = true) }
                 }
 
                 spacer(2)
-                features.forEach { (mod, features) ->
+                features.forEach { [mod, features] ->
                     vertical(3, 0.5f) {
                         string(mod.name) {
                             color = TextColor.PINK

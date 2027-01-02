@@ -83,7 +83,7 @@ public object CosmeticManager {
                         MeowddingLibCodecs.CompletablePlayerDataCodec.codec().listOf().fieldOf("players").forGetter { emptyList() },
                         MeowddingLibCodecs.CosmeticCodec.codec().listOf().fieldOf("cosmetics").forGetter { emptyList() },
                     ).apply(it) { players, cosmetics ->
-                        val cosmetics = cosmetics.filter { (_, version) -> version >= COSMETIC_VERSION }
+                        val cosmetics = cosmetics.filter { (version) -> version >= COSMETIC_VERSION }
                         this.cosmetics.putAll(cosmetics.associateBy(Cosmetic::id))
                         this.players.putAll(players.map(CompletablePlayerData::complete).associateBy(PlayerData::uuid))
                     }

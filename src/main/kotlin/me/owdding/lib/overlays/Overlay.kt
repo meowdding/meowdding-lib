@@ -24,7 +24,7 @@ public interface Overlay {
 
     public val alignedX: Float
         get() {
-            val (x, _) = position
+            val (x) = position
             val width = bounds.first * position.scale
             return when (position.alignment) {
                 OverlayAlignment.START -> x.toFloat()
@@ -35,7 +35,7 @@ public interface Overlay {
 
     public val editBounds: Rect
         get() {
-            val (_, y) = position
+            val (y) = position
             return Rect(alignedX.toInt(), y, bounds.first, bounds.second)
         }
 

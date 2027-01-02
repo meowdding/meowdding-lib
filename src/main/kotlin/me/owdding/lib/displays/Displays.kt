@@ -489,7 +489,7 @@ public object Displays {
 
     public fun isMouseOver(display: Display, graphics: GuiGraphicsExtractor): Boolean {
         val translation = graphics.getTranslation()
-        val (mouseX, mouseY) = McClient.mouse
+        val [mouseX, mouseY] = McClient.mouse
         val xRange = translation.x..(translation.x + (display.getWidth() * ScalableWidget.getCurrentScale()).floor())
         val yRange = translation.y..(translation.y + (display.getHeight() * ScalableWidget.getCurrentScale()).floor())
         return mouseX in xRange && mouseY in yRange && graphics.containsPointInScissor(
