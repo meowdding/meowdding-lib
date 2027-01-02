@@ -4,6 +4,7 @@ import com.google.gson.JsonArray
 import me.owdding.ktcodecs.FieldName
 import me.owdding.ktcodecs.GenerateCodec
 import me.owdding.ktmodules.Module
+import me.owdding.lib.MeowddingLib
 import me.owdding.lib.generated.MeowddingLibCodecs
 import net.fabricmc.loader.api.FabricLoader
 import tech.thatgravyboat.skyblockapi.utils.http.Http
@@ -23,9 +24,15 @@ public object MeowddingModsParser {
     private val CODEC = MeowddingLibCodecs.getCodec<MeowddingMod>().listOf()
 
     init {
-        CompletableFuture.runAsync {
+        CompletableFuture.supplyAsync {
             runBlocking {
-                mods = Http.getResult<JsonArray>(URL).getOrNull().toDataOrThrow(CODEC)
+                Http.getResult<JsonArray>(URL).getOrNull().toDataOrThrow(CODEC).apply {
+                    mods = this
+                }
+            }
+        }.whenComplete { _, throwable ->
+            if (throwable != null) {
+                MeowddingLib.error("Failed to Download Mods Info", throwable)
             }
         }
     }
